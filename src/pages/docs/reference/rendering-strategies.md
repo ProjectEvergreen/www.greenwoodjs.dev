@@ -142,6 +142,12 @@ For example, creating a list of blog posts for a blog landing page, based on all
 
 Now you will have list of all your blog posts, automatically generated and formatted from your own content, kept up to date with every change. All with no runtime JavaScript!
 
+> [Static optimization](/docs/reference/configuration/#optimization) controls whether scripts are delivered to the browser after prerendering. It does not change which scripts execute during prerendering or make otherwise incompatible code suitable for the server environment.
+
+---
+
+If you do retain a component's script for client-side behavior, its lifecycle callbacks can run again in the browser against the prerendered HTML. To avoid rendering the same content twice, check for existing rendered content before updating it, or use your renderer's hydration support, such as Lit's.
+
 ### Prerendering SSR Pages
 
 For SSR pages, [`prerender`](/docs/reference/configuration/#prerender) controls whether Greenwood runs browser JavaScript at build time. [`staticExport`](/docs/reference/configuration/#static-export) controls whether Greenwood generates the page content at build time or on each request.
