@@ -104,7 +104,11 @@ export async function handler(request) {
 
 ## Import Maps
 
-During local development, Greenwood serves all resources to your browser unbundled right off disk using [E-Tag caching headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag). [**Import Maps**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) allow bare specifiers for ESM compatible packages installed from npm to work natively in the browser. When Greenwood sees a package in the **dependencies** field of your _package.json_, Greenwood will walk those packages and their dependencies and build up an import map to be injected into the `<head>` of your HTML automatically.
+During local development, Greenwood serves all resources to your browser unbundled right off disk using [E-Tag caching headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag). [**Import Maps**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) allow bare specifiers for ESM compatible packages installed from npm to work natively in the browser. Greenwood walks the packages in the **dependencies** and **peerDependencies** fields of your _package.json_, along with their dependencies and peers, and builds up an import map to be injected into the `<head>` of your HTML automatically.
+
+> Installed peer dependencies are resolved from the package that declares them. Your package manager is responsible for installing peers and Greenwood will report missing required peers and skips absent optional peers.
+>
+> If your application imports a peer directly, best practice is to make sure it is declared as a dependency of your project.
 
 Below is a sample of an import map that would be generated after having installed **lit** and a library that uses its own copy of Lit using **scopes**. `/~` preserves each file's resolved filesystem location when Greenwood is building up the import map:
 
