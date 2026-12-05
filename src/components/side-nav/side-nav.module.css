@@ -22,6 +22,7 @@
 }
 
 .compactMenuPopoverTrigger {
+  anchor-name: --side-nav-trigger;
   background-color: var(--color-white);
   border: none;
   padding: var(--size-2);
@@ -45,7 +46,9 @@
 }
 
 .compactMenuPopover {
-  top: 150px;
+  top: 180px; /* Leave room for the trigger when anchor positioning is unavailable. */
+  top: calc(anchor(bottom) + var(--size-2));
+  position-anchor: --side-nav-trigger;
   width: 100%;
   padding: var(--size-4);
   background-color: var(--color-gray);
