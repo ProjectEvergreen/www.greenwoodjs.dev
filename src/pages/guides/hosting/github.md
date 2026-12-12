@@ -77,7 +77,7 @@ Following the steps [outlined here](https://pages.github.com/), first make sure 
          - uses: actions/checkout@v4
          - uses: actions/setup-node@v4
            with:
-             node-version: 22
+             node-version: 24
 
          # or replace with yarn, pnpm, etc
          - name: Install Dependencies
