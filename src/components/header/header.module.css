@@ -12,11 +12,12 @@
   display: flex;
 }
 
-.logoLink svg.greenwood-logo-full {
+/* Imported SVG classes are not scoped by CSS Modules. */
+.logoLink svg[class~="greenwood-logo-full"] {
   width: 100%;
 }
 
-.logoLink svg.greenwood-logo-full g.letters {
+.logoLink svg[class~="greenwood-logo-full"] g[class~="letters"] {
   fill: var(--color-logo-shade-dark);
 }
 
@@ -99,7 +100,7 @@
   .container {
     justify-content: space-between;
   }
-  .logoLink svg.greenwood-logo-full {
+  .logoLink svg[class~="greenwood-logo-full"] {
     width: 90%;
   }
 }
@@ -131,13 +132,13 @@
     align-self: center;
   }
 
-  .logoLink svg.greenwood-logo-full {
+  .logoLink svg[class~="greenwood-logo-full"] {
     width: 70%;
   }
 }
 
 @media screen and (min-width: 1440px) {
-  .logoLink svg.greenwood-logo-full {
+  .logoLink svg[class~="greenwood-logo-full"] {
     width: 80%;
   }
 }
