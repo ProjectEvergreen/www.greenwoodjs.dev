@@ -786,43 +786,65 @@ They can be used in a _greenwood.config.js_ just like any other plugin type.
 
 <!-- prettier-ignore-end -->
 
+### Port Selection
+
+Greenwood automatically selects an available port for its [development](/docs/reference/configuration/#dev-server) and [production](/docs/reference/configuration/#port) servers, as well as any other servers it manages, like the LiveReload server during development. Custom server plugins should handle port conflicts too, so multiple Greenwood projects can run at the same time.
+
+Use Greenwood's [server utilities](https://github.com/ProjectEvergreen/greenwood/blob/master/packages/cli/src/lib/server-utils.js) from `@greenwood/cli/src/lib/server-utils.js` to try a preferred port and retry with the next higher port when it is already in use (`EADDRINUSE`):
+
+- _**listenOnAvailablePort**_ - Starts an existing Node.js server, such as one created with `http.createServer()`, and resolves to the selected port once the server is listening.
+- _**startServerOnAvailablePort**_ - Calls your asynchronous `startServer(port)` function and resolves to `{ port, server }`. Use this for libraries that create and start their own server. The callback should resolve with the started server when it is listening, and reject with the original error if startup fails.
+- _**getAvailablePort**_ - Resolves to an available port by temporarily opening and closing a server. This does not reserve the port, so prefer one of the startup utilities when possible to avoid another process taking it before your server starts.
+
+The utilities try ports in ascending order up to `65535`, retrying only for `EADDRINUSE`. Other errors are thrown immediately. Use the returned port in any URLs or client configuration instead of assuming the preferred port was available.
+
 ### Example
 
-The below is an excerpt of [Greenwood's internal LiveReload server](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/cli/src/plugins/server/plugin-livereload.js) plugin.
+The following server plugin uses `listenOnAvailablePort` to start an HTTP server on port `3000`, or the next available port if it is already in use.
 
 <!-- prettier-ignore-start -->
 
 <app-ctc-block variant="snippet" heading="my-server-plugin.js">
 
   ```js
-  import livereload from "livereload";
+  import http from "node:http";
+  import { listenOnAvailablePort } from "@greenwood/cli/src/lib/server-utils.js";
 
-  class LiveReloadServer {
-    constructor(compilation, options = {}) {
-      this.compilation = compilation;
-      this.options = options;
-
-      this.liveReloadServer = livereload.createServer({
-        /* options */
+  class MyServer {
+    async start() {
+      const preferredPort = 3000;
+      this.server = http.createServer((request, response) => {
+        response.end("Hello from my server plugin!");
       });
+
+      const port = await listenOnAvailablePort(this.server, preferredPort);
+
+      if (port !== preferredPort) {
+        console.warn(`Port ${preferredPort} is already in use, using ${port} instead.`);
+      }
+
+      console.info(`My server started at http://localhost:${port}`);
     }
 
-    async start() {
-      const { userWorkspace } = this.compilation.context;
-
-      return this.liveReloadServer.watch(userWorkspace, () => {
-        console.info(`Now watching directory "${userWorkspace}" for changes.`);
-        return Promise.resolve(true);
+    async stop() {
+      await new Promise((resolve, reject) => {
+        this.server.close((error) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve();
+          }
+        });
       });
     }
   }
 
   /** @type {import("@greenwood/cli").ServerPlugin} */
-  export function myServerPlugin(options = {}) {
+  export function myServerPlugin() {
     return {
       type: "server",
-      name: "plugin-livereload",
-      provider: (compilation) => new LiveReloadServer(compilation, options),
+      name: "my-server-plugin",
+      provider: () => new MyServer(),
     };
   }
   ```
