@@ -271,7 +271,7 @@ If you need the full power of the TypeScript compiler, you can leverage `tsc` di
 
 If you're using one of Greenwood's [resource plugins](/docs/plugins/), you'll need to customize WTR manually through [its plugins option](https://modern-web.dev/docs/test-runner/plugins/) so it can leverage the Greenwood plugins your using to automatically handle these custom transformations.
 
-For example, if you're using Greenwood's [Raw Plugin](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-import-raw), you'll need to create a wrapping WTR plugin to handle this transformation.
+For example, if you're using Greenwood's [Import Text Plugin](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-import-text), you'll need to create a wrapping WTR plugin to handle this transformation.
 
 <!-- prettier-ignore-start -->
 
@@ -280,7 +280,7 @@ For example, if you're using Greenwood's [Raw Plugin](https://github.com/Project
   ```js
   import fs from "node:fs/promises";
   // 1) import the greenwood plugin and lifecycle helpers
-  import { greenwoodPluginImportRaw } from "@greenwood/plugin-import-raw";
+  import { greenwoodPluginImportText } from "@greenwood/plugin-import-text";
   import { readAndMergeConfig } from "@greenwood/cli/src/lifecycles/config.js";
   import { initContext } from "@greenwood/cli/src/lifecycles/context.js";
 
@@ -290,19 +290,19 @@ For example, if you're using Greenwood's [Raw Plugin](https://github.com/Project
   const compilation = { context, config };
 
   // 3) initialize the plugin
-  const rawResourcePlugin = greenwoodPluginImportRaw()[0].provider(compilation);
+  const textResourcePlugin = greenwoodPluginImportText()[0].provider(compilation);
 
   export default {
     // 4) add it the plugins option
     plugins: [
       {
-        name: "import-raw",
+        name: "import-text",
         async transform(context) {
           const { url } = context.request;
 
-          if (url.endsWith("?type=raw")) {
+          if (url.endsWith("?type=text")) {
             const contents = await fs.readFile(new URL(`.${url}`, import.meta.url), "utf-8");
-            const response = await rawResourcePlugin.intercept(null, null, new Response(contents));
+            const response = await textResourcePlugin.intercept(null, null, new Response(contents));
             const body = await response.text();
 
             return {

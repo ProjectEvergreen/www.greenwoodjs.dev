@@ -617,12 +617,12 @@ After the **preIntercept** lifecycle comes the **intercept** lifecycle. This lif
 
 This lifecycle is useful for augmenting _standard_ web formats, where Greenwood can handle resolving and serving the standard contents, allowing plugins to handle any one-off transformations.
 
-A good example of this is [Greenwood's "raw" plugin](https://github.com/ProjectEvergreen/greenwood/blob/master/packages/plugin-import-raw/src/index.js) which can take a standard web format like CSS, and convert it onto a standard ES Module when a `?type=raw` is added to any `import`, which would be useful for CSS-in-JS use cases, for example:
+A good example of this is [Greenwood's Import Text plugin](https://github.com/ProjectEvergreen/greenwood/blob/master/packages/plugin-import-text/src/index.js) which can take a standard web format like CSS, and convert it onto a standard ES Module when a `?type=text` is added to any `import`, which would be useful for CSS-in-JS use cases, for example:
 
 <!-- eslint-disable no-unused-vars -->
 
 ```js
-import styles from "./hero.css?type=raw";
+import styles from "./hero.css?type=text";
 ```
 
 <!-- eslint-enable -->
@@ -632,17 +632,17 @@ import styles from "./hero.css?type=raw";
 <app-ctc-block variant="snippet">
 
   ```js
-  class ImportRawResource {
+  class ImportTextResource {
     async shouldIntercept(url) {
       const { protocol, searchParams } = url;
       const type = searchParams.get("type");
 
-      return protocol === "file:" && type === "raw";
+      return protocol === "file:" && type === "text";
     }
 
     async intercept(url, request, response) {
       const body = await response.text();
-      const contents = `const raw = \`${body.replace(/\r?\n|\r/g, " ").replace(/\\/g, "\\\\")}\`;\nexport default raw;`;
+      const contents = `const text = \`${body.replace(/\r?\n|\r/g, " ").replace(/\\/g, "\\\\")}\`;\nexport default text;`;
 
       return new Response(contents, {
         headers: new Headers({
@@ -652,11 +652,11 @@ import styles from "./hero.css?type=raw";
     }
   }
 
-  export function myRawImportResourcePlugin(options = {}) {
+  export function myTextImportResourcePlugin(options = {}) {
     return {
       type: "resource",
-      name: "my-raw-import-resource-plugin",
-      provider: (compilation) => new ImportRawResource(compilation, options),
+      name: "my-text-import-resource-plugin",
+      provider: (compilation) => new ImportTextResource(compilation, options),
     };
   }
   ```

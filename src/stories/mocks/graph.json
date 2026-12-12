@@ -1176,10 +1176,10 @@
     "servePage": null
   },
   {
-    "id": "docs-plugins-raw",
-    "label": "Raw",
+    "id": "docs-plugins-text",
+    "label": "Text",
     "title": null,
-    "route": "/docs/plugins/raw/",
+    "route": "/docs/plugins/text/",
     "layout": "docs",
     "data": {
       "order": 4,
@@ -1204,8 +1204,8 @@
       "/Users/owenbuckley/Workspace/project-evergreen/www.greenwoodjs.dev/src/styles/theme.css",
       "/Users/owenbuckley/Workspace/project-evergreen/www.greenwoodjs.dev/src/styles/docs.css"
     ],
-    "pageHref": "file:///Users/owenbuckley/Workspace/project-evergreen/www.greenwoodjs.dev/src/pages/docs/plugins/raw.md",
-    "outputHref": "file:///Users/owenbuckley/Workspace/project-evergreen/www.greenwoodjs.dev/public/docs/plugins/raw/index.html",
+    "pageHref": "file:///Users/owenbuckley/Workspace/project-evergreen/www.greenwoodjs.dev/src/pages/docs/plugins/text.md",
+    "outputHref": "file:///Users/owenbuckley/Workspace/project-evergreen/www.greenwoodjs.dev/public/docs/plugins/text/index.html",
     "isSSR": false,
     "prerender": true,
     "isolation": false,
