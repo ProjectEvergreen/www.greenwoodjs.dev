@@ -27,7 +27,7 @@ You can verify that NodeJS has been installed correctly by checking its version 
 
 ```bash
 $ node -v
-v22.18.0
+v24.13.1
 ```
 
 ## Setup
