@@ -4,9 +4,9 @@ order: 4
 tocHeading: 2
 ---
 
-# Raw Import
+# Import Text
 
-A plugin that allows usage of ESM syntax to load a file's contents as a string. Inspired by **webpack**'s [raw loader](https://v4.webpack.js.org/loaders/raw-loader/). See the [plugin's README](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-import-raw) for complete usage information.
+A plugin that allows usage of ESM syntax to load a file's contents as a string. Inspired by **webpack**'s [raw loader](https://v4.webpack.js.org/loaders/raw-loader/) and intended to align with the [TC39 Import Text proposal](https://github.com/tc39/proposal-import-text). See the [plugin's README](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-import-text) for complete usage information.
 
 ## Installation
 
@@ -16,15 +16,15 @@ You can use your favorite JavaScript package manager to install this plugin:
 <app-ctc-block variant="runners">
 
   ```shell
-  npm i -D @greenwood/plugin-import-raw
+  npm i -D @greenwood/plugin-import-text
   ```
 
   ```shell
-  yarn add @greenwood/plugin-import-raw --dev
+  yarn add @greenwood/plugin-import-text --dev
   ```
 
   ```shell
-  pnpm add -D @greenwood/plugin-import-raw
+  pnpm add -D @greenwood/plugin-import-text
   ```
 
 </app-ctc-block>
@@ -38,10 +38,10 @@ Then add this plugin to your _greenwood.config.js_:
 <app-ctc-block variant="snippet" heading="greenwood.config.js">
 
   ```js
-  import { greenwoodPluginImportRaw } from "@greenwood/plugin-import-raw";
+  import { greenwoodPluginImportText } from "@greenwood/plugin-import-text";
 
   export default {
-    plugins: [greenwoodPluginImportRaw()],
+    plugins: [greenwoodPluginImportText()],
   };
   ```
 
@@ -60,16 +60,16 @@ This can be useful for inlining CSS:
 <app-ctc-block variant="snippet">
 
   ```js
-  import css from "../path/to/styles.css?type=raw";
+  import css from "../path/to/styles.css?type=text";
 
   const template = document.createElement("template");
 
   export default class Header extends HTMLElement {
     connectedCallback() {
-      template.innerHTML`
-        <styles>
+      template.innerHTML = `
+        <style>
           ${css}
-        </styles>
+        </style>
         <!-- HTML content goes here -->
       `;
 
@@ -92,7 +92,7 @@ Or perfect for statically embedding SVGs into HTML:
 <app-ctc-block variant="snippet">
 
   ```js
-  import logo from "../images/logo.svg?type=raw";
+  import logo from "../images/logo.svg?type=text";
 
   export default class Header extends HTMLElement {
     connectedCallback() {
@@ -121,7 +121,7 @@ Types should automatically be inferred through this package's exports map, but c
 <app-ctc-block variant="snippet">
 
   ```js
-  /** @type {import('@greenwood/plugin-import-raw').ImportRawPlugin} */
+  /** @type {import('@greenwood/plugin-import-text').ImportTextPlugin} */
   ```
 
 </app-ctc-block>
@@ -133,19 +133,19 @@ Types should automatically be inferred through this package's exports map, but c
 <app-ctc-block variant="snippet">
 
   ```ts
-  import type { ImportRawPlugin } from '@greenwood/plugin-import-raw';
+  import type { ImportTextPlugin } from '@greenwood/plugin-import-text';
   ```
 
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->
 
-To support typing of raw file imports, you can add this type definition to your project:
+To support typing of text file imports, you can add this type definition to your project:
 
 <app-ctc-block variant="snippet" heading="src/types.d.ts">
 
 ```ts
-declare module "*?type=raw" {
+declare module "*?type=text" {
   const content: string;
   export default content;
 }
