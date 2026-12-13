@@ -112,7 +112,7 @@ Below is an example of using a bare specifier in a JavaScript file:
 
 <!-- prettier-ignore-end -->
 
-You can reference **node_modules** directly from a `<script>` tag by starting the path with a "shortcut" alias of **/node_modules/**, which will signal to Greenwood to use `import.meta.resolve` to automatically resolve the full path for you:
+You can reference packages directly from a `<script>` tag by starting the path with the **/node_modules/** shortcut. Greenwood resolves the package from your project directory, so the shortcut does not require a literal _node_modules/_ directory inside your source workspace. This is useful in monorepos where dependencies may be installed in a parent directory.
 
 <!-- prettier-ignore-start -->
 
