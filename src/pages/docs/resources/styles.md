@@ -49,7 +49,7 @@ Styles can be done in any standards compliant way that will work in a browser. S
 
 ## Node Modules
 
-Like [with scripts](/docs/resources/scripts/#node-modules), packages from [**npm**](https://www.npmjs.com/) (and compatible registries) can be used by installing them with your favorite package manager. Similar conventions apply in regards to using the **/node_modules/** "shortcut" alias to let Greenwood resolve the location using `import.meta.resolve`, or you can provide the full relative path yourself.
+Like [with scripts](/docs/resources/scripts/#node-modules), packages from [**npm**](https://www.npmjs.com/) (and compatible registries) can be used by installing them with your favorite package manager. The **/node_modules/** shortcut resolves packages from your project directory, including dependencies installed in a parent directory in a monorepo. You can also provide a relative path, but it must match the actual location on disk.
 
 Here is an example of using relative and shortcut paths in a CSS file:
 
