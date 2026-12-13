@@ -10,6 +10,11 @@
     "link": "/guides/hosting/netlify/"
   },
   {
+    "label": "Cloudflare",
+    "icon": "cloudflare",
+    "link": "/guides/hosting/cloudflare/"
+  },
+  {
     "label": "NodeJS",
     "icon": "nodejs",
     "link": "/guides/hosting/#self-hosting"
