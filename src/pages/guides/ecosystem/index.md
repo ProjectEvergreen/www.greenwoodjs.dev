@@ -24,6 +24,10 @@ In most cases an `npm install` should be all you need to use any third party lib
   pnpm add jquery
   ```
 
+  ```shell
+  deno add npm:jquery
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->
@@ -64,6 +68,10 @@ Or to use something CSS based like [**Open Props**](https://open-props.style), s
 
   ```shell
   pnpm add open-props
+  ```
+
+  ```shell
+  deno add npm:open-props
   ```
 
 </app-ctc-block>

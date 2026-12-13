@@ -31,6 +31,10 @@ As with most libraries, just install **htmx.org** as a dependency using your fav
   pnpm add htmx.org
   ```
 
+  ```shell
+  deno add npm:htmx.org
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->
