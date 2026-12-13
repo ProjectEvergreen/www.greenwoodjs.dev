@@ -3,6 +3,7 @@ import sheet from "./ctc-block.css" with { type: "css" };
 import npmLogo from "../../assets/npm.svg?type=raw";
 import pnpmLogo from "../../assets/pnpm.svg?type=raw";
 import yarnLogo from "../../assets/yarn.svg?type=raw";
+import denoLogo from "../../assets/deno.svg?type=raw";
 import copyIcon from "../../assets/copy-button.svg?type=raw";
 
 const template = document.createElement("template");
@@ -11,6 +12,7 @@ const scriptRunnerLogoMapper = {
   npm: npmLogo,
   pnpm: pnpmLogo,
   yarn: yarnLogo,
+  deno: denoLogo,
 };
 
 export default class CopyToClipboardBlock extends HTMLElement {

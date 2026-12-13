@@ -32,6 +32,10 @@ First, install Vite and Vitest:
   pnpm add -D vite vitest
   ```
 
+  ```shell
+  deno add --dev npm:vite npm:vitest
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->
@@ -93,6 +97,10 @@ The best way to test Web Components is in a browser. For this guide, we will use
 
   ```shell
   pnpm add -D playwright @vitest/browser-playwright
+  ```
+
+  ```shell
+  deno add --dev npm:playwright npm:@vitest/browser-playwright
   ```
 
 </app-ctc-block>

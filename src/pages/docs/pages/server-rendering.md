@@ -469,7 +469,11 @@ For request handling, Greenwood will pass a native `Request` object and a Greenw
 
 ## Custom Imports
 
-To use custom imports (non JavaScript resources) on the server side for prerendering or SSR use cases, you will need to invoke Greenwood using **NodeJS** from the CLI and pass the [`--import` flag](https://nodejs.org/api/module.html#enabling) to NodeJS along with the path to Greenwood's provided register function. _**This feature requires NodeJS version `>=21.10.0`**_.
+To use custom imports (non JavaScript resources) on the server side for prerendering or SSR use cases, preload Greenwood's runtime-specific registration module with `--import`. NodeJS and experimental Deno support use different registration modules.
+
+### NodeJS
+
+Invoke Greenwood using **NodeJS** and pass the [`--import` flag](https://nodejs.org/api/module.html#enabling) along with Greenwood's register function. Use a [supported NodeJS version](/docs/introduction/setup/).
 
 <!-- prettier-ignore-start -->
 
@@ -526,3 +530,39 @@ import sheet from "./styles.css" with { type: "css" };
 
 console.log({ sheet });
 ```
+
+### Deno
+
+After following the [Deno setup instructions](/docs/introduction/setup/#deno-experimental), use `npm:@greenwood/cli/register/deno` to enable custom imports. For example, to build:
+
+<!-- prettier-ignore-start -->
+
+<app-ctc-block variant="shell" paste-contents="deno run --allow-read --allow-sys --allow-env --allow-write --import npm:@greenwood/cli/register/deno npm:@greenwood/cli build">
+
+  ```shell
+  $ deno run --allow-read --allow-sys --allow-env --allow-write --import npm:@greenwood/cli/register/deno npm:@greenwood/cli build
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
+Or update your _package.json_ scripts to enable custom imports:
+
+<!-- prettier-ignore-start -->
+
+<app-ctc-block variant="snippet" heading="package.json">
+
+  ```json
+  {
+    "scripts": {
+      "dev": "deno run --allow-read --allow-sys --allow-env --allow-write --allow-net --deny-ffi --import npm:@greenwood/cli/register/deno npm:@greenwood/cli develop",
+      "build": "deno run --allow-read --allow-sys --allow-env --allow-write --import npm:@greenwood/cli/register/deno npm:@greenwood/cli build",
+      "serve": "deno run --allow-read --allow-sys --allow-env --allow-write --allow-net --import npm:@greenwood/cli/register/deno npm:@greenwood/cli serve"
+    }
+  }
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->

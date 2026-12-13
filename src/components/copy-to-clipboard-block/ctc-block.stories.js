@@ -49,6 +49,9 @@ export const RunnerTemplate = () => {
       <pre
         class="language-shell"
       ><code class="language-shell"><span class="token function">pnpm</span> <span class="token function">add</span> lit</code></pre>
+      <pre
+        class="language-shell"
+      ><code class="language-shell"><span class="token function">deno</span> <span class="token function">add</span> npm:lit</code></pre>
     </app-ctc-block>
   `;
 };
