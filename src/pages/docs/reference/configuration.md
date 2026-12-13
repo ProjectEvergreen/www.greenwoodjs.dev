@@ -32,6 +32,7 @@ export default {
   },
   port: 8080,
   prerender: false,
+  staticExport: false,
   staticRouter: false,
   useTsc: false,
   workspace: new URL("./src/", import.meta.url),
@@ -399,7 +400,7 @@ Unlike the port option for `devServer` configuration, this option allows you to 
 
 ## Prerender
 
-When set to `true` [Greenwood will prerender](/docs/reference/rendering-strategies/) your site using [**WCC**](https://github.com/ProjectEvergreen/wcc) and generate HTML from any Web Components you include in your pages and layouts as part of the final static HTML build output.
+When set to `true` (default is `false`), [Greenwood will prerender](/docs/reference/rendering-strategies/#prerendering) your pages and layouts by executing their browser JavaScript at build time, using [**WCC**](https://github.com/ProjectEvergreen/wcc) as the default renderer. For SSR routes, this prerenders the application shell while the page content continues to render on each request. For example, this can render a header or footer Web Component included through a `<script>` tag.
 
 <!-- prettier-ignore-start -->
 
@@ -415,7 +416,29 @@ When set to `true` [Greenwood will prerender](/docs/reference/rendering-strategi
 
 <!-- prettier-ignore-end -->
 
+You can override this setting for individual HTML or markdown pages through [frontmatter](/docs/content-as-data/frontmatter/#prerender), or through an [SSR page export or `getFrontmatter`](/docs/pages/server-rendering/#prerender), using `true` to opt in or `false` to opt out.
+
 > You can combine this with ["static" components](/docs/reference/configuration/#optimization) so that you can just do single pass rendering of your Web Components and get their output as static HTML and CSS at build time without having to ship any runtime JavaScript!
+
+## Static Export
+
+When set to `true` (default is `false`), Greenwood executes SSR routes at build time and emits them as static HTML files instead of request time SSR bundles. This is useful when you want to author with SSR but deploy as SSG for pure static hosting.
+
+<!-- prettier-ignore-start -->
+
+<app-ctc-block variant="snippet" heading="greenwood.config.js">
+
+  ```js
+  export default {
+    staticExport: true,
+  };
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
+You can override this setting for an individual SSR page by exporting `staticExport` or returning it from `getFrontmatter`, using `true` to opt in or `false` to opt out. See our [SSR docs](/docs/pages/server-rendering/#static-export) for examples.
 
 ## Static Router
 

@@ -83,7 +83,7 @@ Then add this plugin to your _greenwood.config.js_.
   import { greenwoodPluginRendererLit } from "@greenwood/plugin-renderer-lit";
 
   export default {
-    prerender: true, // add this if you want SSR at build time
+    prerender: true, // execute browser JavaScript at build time
     plugins: [greenwoodPluginRendererLit()],
   };
   ```
@@ -94,7 +94,7 @@ Then add this plugin to your _greenwood.config.js_.
 
 ## Usage
 
-Now, you can author [SSR pages](/docs/pages/server-rendering/) using Lit, including prerendering of components included via `<script>` tags.
+Now, you can author [SSR pages](/docs/pages/server-rendering/) using Lit, including prerendering of components included via `<script>` tags in your HTML.
 
 This example uses a `default export` to expose a page level custom element with support for dynamic routing:
 
