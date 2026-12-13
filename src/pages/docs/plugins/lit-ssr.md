@@ -31,6 +31,10 @@ This packages depends on the Lit as a `peerDependency`. This means you must have
   pnpm add lit
   ```
 
+  ```shell
+  deno add npm:lit
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->
@@ -52,6 +56,10 @@ You can use your favorite JavaScript package manager to install this plugin.
 
   ```shell
   pnpm add -D @greenwood/plugin-renderer-lit
+  ```
+
+  ```shell
+  deno add --dev npm:@greenwood/plugin-renderer-lit
   ```
 
 </app-ctc-block>

@@ -27,6 +27,10 @@ You can use your favorite JavaScript package manager to install this plugin:
   pnpm add -D @greenwood/plugin-import-text
   ```
 
+  ```shell
+  deno add --dev npm:@greenwood/plugin-import-text
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->
