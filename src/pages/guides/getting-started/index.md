@@ -39,7 +39,7 @@ With NodeJS installed, you'll want to prepare a workspace for your project and u
 
   ```shell
   # initialize a new Greenwood project into the my-app directory (or any name you want)
-  # You can skip TypeScript for now, and select your package manager of choice
+  # You can skip TypeScript for now, and select npm as your package manager
   $ npx @greenwood/init@latest --name my-app
   $ cd my-app
 
@@ -59,7 +59,7 @@ $ mkdir my-app
 $ cd my-app
 
 # initialize a package.json (you can accept all defaults)
-$ npm init # or Yarn, or pnpm, etc...
+$ npm init
 
 # install Greenwood as a dev dependency
 $ npm i -D @greenwood/cli@latest

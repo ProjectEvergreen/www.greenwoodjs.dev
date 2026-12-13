@@ -17,22 +17,10 @@ In this section, we'll walk through developing a site with Greenwood and making 
 First let's get the development server running. We can open this in our browser and get instant live reloading as we making changes, so we can see our work come alive in real-time.
 
 <!-- prettier-ignore-start -->
-<app-ctc-block variant="runners">
+<app-ctc-block variant="shell" paste-contents="npm run dev">
 
   ```shell
   npm run dev
-  ```
-
-  ```shell
-  yarn dev
-  ```
-
-  ```shell
-  pnpm dev
-  ```
-
-  ```shell
-  deno task dev
   ```
 
 </app-ctc-block>
@@ -87,22 +75,10 @@ For the blog post pages, we're going to use Greenwood's [markdown plugin](/docs/
 First, let's install the plugin:
 
 <!-- prettier-ignore-start -->
-<app-ctc-block variant="runners">
+<app-ctc-block variant="shell" paste-contents="npm i -D @greenwood/plugin-markdown">
 
   ```shell
   npm i -D @greenwood/plugin-markdown
-  ```
-
-  ```shell
-  yarn add @greenwood/plugin-markdown --dev
-  ```
-
-  ```shell
-  pnpm add -D @greenwood/plugin-markdown
-  ```
-
-  ```shell
-  deno add --dev npm:@greenwood/plugin-markdown@0.35.0-alpha.6
   ```
 
 </app-ctc-block>
