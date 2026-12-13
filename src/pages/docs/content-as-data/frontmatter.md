@@ -14,6 +14,7 @@ Greenwood defines the following properties that you can use in HTML or [markdown
 - Title
 - Layout
 - Imports
+- Prerender
 - Custom Data
 
 ## Label
@@ -118,6 +119,26 @@ You will then see the following emitted for file
 <script type="module" src="/components/my-component/component.js" type="module" foo="bar"></script>
 <link rel="stylesheet" href="/components/my-component/component.css" />
 ```
+
+## Prerender
+
+Use the `prerender` frontmatter key to override the [project configuration](/docs/reference/configuration/#prerender) for an individual HTML or markdown page.
+
+<!-- prettier-ignore-start -->
+
+<app-ctc-block variant="snippet">
+
+  ```md
+  ---
+  prerender: true
+  ---
+
+  # My Prerendered Page
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
 
 ## Custom Data
 

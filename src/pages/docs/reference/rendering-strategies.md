@@ -20,6 +20,8 @@ If you are building data or interaction heavy applications, or your data is very
 
 Static Site Generation (SSG) is an approach characterized by building your pages and content ahead of time, typically deploying to just a CDN. If your project is very content heavy, but it doesn't change often, or you want to author in markdown, then this is a great choice. Static hosting like [**Netlify**](/guides/hosting/netlify/) or [**Vercel**](/guides/hosting/netlify/) just works out of the box with Greenwood, no additional configuration needed.
 
+You can also use the [server rendering APIs](/docs/pages/server-rendering/) to author pages and generate them as static HTML at build time with [`staticExport`](/docs/reference/configuration/#static-export). This effectively makes an SSR page SSG.
+
 If you are building a documentation site, portfolio, blog, or marketing pages, SSG is a great option.
 
 ## SSR
@@ -30,7 +32,7 @@ If you are building an e-commerce shop or a catalog-like site, SSR would be a go
 
 ## Prerendering
 
-Prerendering is a feature of Greenwood by which custom element definitions (be it with WCC, Lit, or a custom renderer) can be executed and run once at build time through a "single pass" render. It can be combined with any of the above strategies. This makes custom elements a powerful, JavaScript based templating system, using the web standards you already know.
+[Prerendering](/docs/reference/configuration/#prerender) is a feature of Greenwood by which custom element definitions (be it with WCC, Lit, or other custom renderer) can be executed and run once at build time through a "single pass" render. It can be combined with any of the above strategies. This makes custom elements a powerful, JavaScript based templating system, using the web standards you already know.
 
 ### Static Optimization
 
@@ -107,18 +109,8 @@ Now you will have list of all your blog posts, automatically generated and forma
 
 ### SSR
 
-You can emit SSR pages as pure HTML on an opt-in basis by setting the `prerender` flag in the file (or for all pages in your _greenwood.config.js_):
+With `prerender` enabled, Greenwood renders browser JavaScript in an SSR route's application shell at build time while its page content continues to render on each request.
 
-<!-- prettier-ignore-start -->
-
-<app-ctc-block variant="snippet">
-
-  ```js
-  export const prerender = true;
-  ```
-
-</app-ctc-block>
-
-<!-- prettier-ignore-end -->
+Combine `prerender` with [`staticExport`](#ssg) to generate the entire page as static HTML, including the rendered output of Web Components loaded through its page or layout scripts.
 
 > If you need more robust support for executing JavaScript at build time, you can consider using our [Puppeteer plugin](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-renderer-puppeteer), or [create your own custom implementation](/docs/reference/plugins-api/#custom-implementation), say for using JSDOM instead.
