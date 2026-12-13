@@ -61,6 +61,27 @@ The **provider** function takes a Greenwood [**compilation** object](/docs/refer
 - **graph** - All the pages in your project per Greenwood's [Content as Data page schema](/docs/content-as-data/pages-data/)
 - **context** - Access to relevant build directories like project workspace, output directory, etc
 
+### Dependency Resolution
+
+Resolve plugin-owned files from the plugin, and user-configured dependencies from the project that declares them:
+
+<!-- eslint-disable no-unused-vars, no-undef -->
+
+```js
+import { resolve } from "@greenwood/cli/src/lib/vendor/import-meta-resolve.js";
+
+// a file shipped with this plugin (observe the relative path)
+const clientUrl = new URL("./client.js", import.meta.url);
+
+// a dependency owned by this plugin (installed through it's own package.json)
+const polyfillsUrl = resolve("@webcomponents/webcomponentsjs", import.meta.url);
+
+// a user-configured dependency (like with Greenwood's markdown plugin which supports user installed packages)
+const rehypeUrl = resolve("rehype-slug", compilation.context.projectDirectory);
+```
+
+When adding [import map entries](/docs/introduction/web-standards/#import-maps), preserve these resolved locations so the correct files are used even in monorepos or when multiple package versions are installed.
+
 ## Adapter
 
 Adapter plugins are designed with the intent to be able to post-process the Greenwood standard build output. For example, moving [build output files](/docs/reference/appendix/#build-output) around into the desired location for a specific hosting provider, like Vercel or AWS.
@@ -312,7 +333,7 @@ If you need to copy files out of _node_modules_, you can use some of Greenwood's
       name: "plugin-copy-polyfills",
       provider: async (compilation) => {
         const { outputDir } = compilation.context;
-        const polyfillsResolved = resolveBareSpecifier("@webcomponents/webcomponentsjs");
+        const polyfillsResolved = resolveBareSpecifier("@webcomponents/webcomponentsjs", import.meta.url);
         const polyfillsRoot = derivePackageRoot(polyfillsResolved);
 
         return [
