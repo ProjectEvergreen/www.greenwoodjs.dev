@@ -176,7 +176,7 @@ While not all DOM APIs are supported, in general you can still use them and comb
 
 ### SSR Escape Hatch
 
-If you want to opt-out an entire `connectedCallback` from being run during build or SSR (say a component completely dependent on a live DOM), you can do a `typeof` check for `window`.
+If you want to opt-out an entire `connectedCallback` from being run during development prerendering, build, or SSR (say a component completely dependent on a live DOM), you can check for `globalThis.window`. Keep browser-only setup inside the guard so it is not executed when the module is imported on the server. For components that can render initial HTML on the server, prefer [isomorphic code and feature detection](/docs/reference/rendering-strategies/#isomorphic-code) so only the browser-only enhancements are skipped.
 
 This can be useful when components are very DOM heavy, like querying the DOM and setting up event handlers:
 
@@ -187,11 +187,11 @@ This can be useful when components are very DOM heavy, like querying the DOM and
   ```js
   import sheet from "./copy-to-clipboard.css" with { type: "css" };
 
-  const template = document.createElement("template");
-
   export default class CopyToClipboard extends HTMLElement {
     connectedCallback() {
-      if (!this.shadowRoot && typeof window !== "undefined") {
+      if (!this.shadowRoot && typeof globalThis.window !== "undefined") {
+        const template = globalThis.document.createElement("template");
+
         template.innerHTML = `
           <button id="icon" title="Copy to clipboard">Copy to clipboard</button>
         `;
@@ -204,7 +204,7 @@ This can be useful when components are very DOM heavy, like querying the DOM and
         this.shadowRoot.getElementById("icon")?.addEventListener("click", () => {
           const contents = this.getAttribute("content") ?? undefined;
 
-          navigator.clipboard.writeText(contents);
+          globalThis.navigator.clipboard?.writeText(contents);
           console.log("copying the following contents to your clipboard =>", contents);
         });
       }
