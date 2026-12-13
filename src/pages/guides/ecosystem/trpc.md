@@ -33,6 +33,10 @@ First, let's install the tRPC client and server packages, as well as [**Zod**](h
   pnpm add @trpc/client @trpc/server zod
   ```
 
+  ```shell
+  deno add npm:@trpc/client npm:@trpc/server npm:zod
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->

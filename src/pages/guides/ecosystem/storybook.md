@@ -158,6 +158,10 @@ This can be accomplished with the [**storybook-addon-fetch-mock**](https://story
    pnpm add -D storybook-addon-fetch-mock
    ```
 
+   ```shell
+   deno add --dev npm:storybook-addon-fetch-mock
+   ```
+
    </app-ctc-block>
 
    <!-- prettier-ignore-end -->

@@ -32,6 +32,10 @@ As Tailwind is a PostCSS plugin, you'll need to take a couple of extra steps to 
    pnpm add -D @greenwood/plugin-postcss tailwindcss autoprefixer
    ```
 
+   ```shell
+   deno add --dev npm:@greenwood/plugin-postcss npm:tailwindcss npm:autoprefixer
+   ```
+
    </app-ctc-block>
 
    <!-- prettier-ignore-end -->
