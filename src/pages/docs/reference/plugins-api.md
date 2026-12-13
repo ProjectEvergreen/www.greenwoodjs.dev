@@ -401,6 +401,10 @@ Like `executeModuleUrl`, the API Route Worker is an optional handler for providi
 
 This option is useful for exerting full control over the rendering lifecycle, like running a headless browser. You can follow [Greenwood's implementation for Puppeteer](https://github.com/ProjectEvergreen/greenwood/blob/master/packages/plugin-renderer-puppeteer/src/puppeteer-handler.js) as a reference.
 
+Custom renderers using `customUrl` are responsible for managing their own prerendering concurrency. Greenwood invokes the custom renderer once with the compilation and a callback, so the renderer must honor the [`concurrency` configuration option](/docs/reference/configuration/#concurrency) when processing pages.
+
+Use the `runWithConcurrency` helper from _@greenwood/cli/src/lib/async-utils.js_, as the Puppeteer renderer does. It takes three arguments: the pages to process, the concurrency limit from `compilation.config.concurrency`, and an async function to render each page. Await `runWithConcurrency` and, within that function, await the provided callback with the rendered HTML. This keeps both rendering and callback processing within the configured limit.
+
 ## Resource
 
 Resource plugins allow for the manipulation and transformation of files served and bundled by Greenwood. Whether you need to support a file with a custom extension or transform the contents of a file from one type to the other, resource plugins provide the lifecycle hooks into Greenwood to enable these customizations. Examples from Greenwood's own plugin system include:
