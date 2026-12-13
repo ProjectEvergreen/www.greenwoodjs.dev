@@ -1,7 +1,7 @@
 ---
 title: Netlify
 layout: guides
-order: 4
+order: 5
 tocHeading: 2
 ---
 
