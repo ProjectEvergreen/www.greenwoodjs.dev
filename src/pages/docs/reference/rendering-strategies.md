@@ -26,7 +26,7 @@ If you are building a documentation site, portfolio, blog, or marketing pages, S
 
 ## SSR
 
-Server-Side Rendering (SSR) is a great choice when you might need to combine the needs of SEO with dynamic data that needs to be rendered out on each request, or your content is starting to change more frequently. You can self-host or Dockerize your own Greenwood server, or use one of our [adapters](/docs/plugins/#all-plugins) to deploy to a serverless provider like [Netlify](/guides/hosting/netlify/), [Vercel](/guides/hosting/vercel/), or [Cloudflare Workers](/guides/hosting/cloudflare/).
+Server-Side Rendering (SSR) is a great choice when you might need to combine the needs of SEO with dynamic data that needs to be rendered out on each request, or your content is starting to change more frequently. You can self-host or Dockerize your own Greenwood server, or use one of our [adapters](/docs/plugins/#all-plugins) to deploy to a serverless provider. See our [hosting guides](/guides/hosting/) for supported deployment options.
 
 If you are building an e-commerce shop or a catalog-like site, SSR would be a good choice.
 
