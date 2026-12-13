@@ -141,3 +141,9 @@ Add the following bindings to _wrangler.toml_, including the preview binding if 
 <!-- prettier-ignore-end -->
 
 > Each isolated request creates a billable Dynamic Worker, including requests to deploy previews.
+
+### Lit SSR
+
+If using [Lit](/guides/ecosystem/lit/), you can use our [Lit SSR plugin](/docs/plugins/lit-ssr/) alongside the Cloudflare adapter. The Lit renderer enables isolation for SSR pages by default, so the Worker Loader bindings and Workers Paid plan described above also apply.
+
+See our [Lit SSR example PR](https://github.com/ProjectEvergreen/greenwood-demo-adapter-cloudflare/pull/12) for a complete setup that enables isolation globally for both SSR pages and API routes, including examples of rendering Lit components and hydrating HTML fragments on the client.
