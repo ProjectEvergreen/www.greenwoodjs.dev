@@ -62,7 +62,7 @@ Greenwood produces a consistent build output that typically mirrors the source d
 
 The type of output you may see from Greenwood in the output directory, depending on what features you are using, includes:
 
-- **Static HTML** - For static and markdown pages, or SSR pages using the `prerender` option
+- **Static HTML** - For static and markdown pages, or SSR pages using [`staticExport`](/docs/reference/configuration/#static-export) or [`getStaticPaths`](/docs/pages/server-rendering/#dynamic-prerendering)
 - **Static Assets** - Images and fonts bundled from your CSS, or in the _assets/_ directory. This would also include JavaScript (`<script>`) and CSS (`<link>`) assets intended for the browser
 - **SSR Page Chunk(s)** - Entry points for all dynamic pages
 - **API Route Chunk(s)** - Entry points for all API routes
