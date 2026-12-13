@@ -11,10 +11,13 @@ This section details all the supported configuration options available with **Gr
 Below is a _greenwood.config.js_ file reflecting default values:
 
 ```js
+import os from "node:os";
+
 /** @type {import('@greenwood/cli').Config} */
 export default {
   activeContent: false,
   basePath: "",
+  concurrency: os.availableParallelism(),
   devServer: {
     extensions: [],
     hud: true,
@@ -107,6 +110,28 @@ For convenience, the value of **basePath** will also be made available as a glob
 <!-- prettier-ignore-end -->
 
 > User content, like `<a>` and `<img>` tags will still require manually prefixing the `basePath` in your application code.
+
+## Concurrency
+
+The **concurrency** option limits the number of pages Greenwood renders at the same time during a build, as well as concurrent asset bundling operations. It must be an integer greater than zero and defaults to [`os.availableParallelism()`](https://nodejs.org/docs/latest-v24.x/api/os.html#osavailableparallelism), which estimates the parallelism available to the runtime.
+
+Lowering this value can help reduce resource usage in constrained environments, such as CI runners or lower powered machines. For example, to process one page or bundle at a time:
+
+<!-- prettier-ignore-start -->
+
+<app-ctc-block variant="snippet" heading="greenwood.config.js">
+
+  ```js
+  export default {
+    concurrency: 1,
+  };
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
+> _Custom renderer plugins using `customUrl` manage their own prerendering concurrency. See the [Renderer API documentation](/docs/reference/plugins-api/#renderer) for how to honor this setting in a custom renderer._
 
 ## Dev Server
 
