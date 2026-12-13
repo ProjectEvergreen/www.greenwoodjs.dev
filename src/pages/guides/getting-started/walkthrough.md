@@ -31,6 +31,10 @@ First let's get the development server running. We can open this in our browser 
   pnpm dev
   ```
 
+  ```shell
+  deno task dev
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->
@@ -95,6 +99,10 @@ First, let's install the plugin:
 
   ```shell
   pnpm add -D @greenwood/plugin-markdown
+  ```
+
+  ```shell
+  deno add --dev npm:@greenwood/plugin-markdown@0.35.0-alpha.6
   ```
 
 </app-ctc-block>
@@ -403,18 +411,10 @@ From there, we can reference this in our App layout with a `<script>` tag and th
 Now that we have all our content everything we developed working, we should generate a production build and verify that output locally. For that, we just need to run Greenwood's `build` command, followed by its `serve` command:
 
 <!-- prettier-ignore-start -->
-<app-ctc-block variant="runners">
+<app-ctc-block variant="shell" paste-contents="npm run build && npm run serve">
 
   ```shell
   npm run build && npm run serve
-  ```
-
-  ```shell
-  yarn build && yarn serve
-  ```
-
-  ```shell
-  pnpm build && pnpm serve
   ```
 
 </app-ctc-block>

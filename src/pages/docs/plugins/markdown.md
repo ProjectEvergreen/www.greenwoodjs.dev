@@ -27,6 +27,10 @@ You can use your favorite JavaScript package manager to install this plugin:
   pnpm add -D @greenwood/plugin-markdown
   ```
 
+  ```shell
+  deno add --dev npm:@greenwood/plugin-markdown
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->

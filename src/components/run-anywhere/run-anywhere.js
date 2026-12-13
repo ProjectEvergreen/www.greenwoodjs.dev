@@ -1,5 +1,6 @@
 import platforms from "./platforms.json" with { type: "json" };
 import awsLogo from "../../assets/aws.svg?type=raw";
+import denoLogo from "../../assets/deno.svg?type=raw";
 import githubLogo from "../../assets/github.svg?type=raw";
 import netlifyLogo from "../../assets/netlify.svg?type=raw";
 import nodejsLogo from "../../assets/nodejs.svg?type=raw";
@@ -8,6 +9,7 @@ import styles from "./run-anywhere.module.css";
 
 const platformImageMapper = {
   aws: awsLogo,
+  deno: denoLogo,
   github: githubLogo,
   netlify: netlifyLogo,
   nodejs: nodejsLogo,
