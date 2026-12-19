@@ -262,7 +262,7 @@ In this example we are handling for CSS Module scripts:
           id.endsWith(".css") &&
           !id.endsWith(".module.css")
         ) {
-          // append .type to the end of Constructable Stylesheet file paths so that they are not automatically precessed by Vite's default pipeline
+          // append .type to the end of Constructable Stylesheet file paths so that they are not automatically processed by Vite's default pipeline
           return path.join(path.dirname(importer), `${id}.type`);
         }
       },
@@ -338,7 +338,7 @@ For example, if you're using Greenwood's [Import Text Plugin](https://github.com
         if (
           id.endsWith(hint)
         ) {
-          // append .type to the end of .css file paths so they are not automatically precessed by Vite's default CSS pipeline
+          // append .type to the end of .css file paths so they are not automatically processed by Vite's default CSS pipeline
           return path.join(path.dirname(importer), `${id.slice(0, id.indexOf(hint))}.type${hint}`);
         }
       },

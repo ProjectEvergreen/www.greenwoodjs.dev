@@ -198,7 +198,11 @@ class HeroiconsImportMap {
 
   async intercept(url, request, response) {
     const body = await response.text();
-    const newBody = mergeImportMap(body, generateImportMap());
+    const newBody = mergeImportMap(
+      body,
+      { imports: generateImportMap() },
+      this.compilation.config.polyfills.importMaps,
+    );
 
     return new Response(newBody);
   }

@@ -675,7 +675,7 @@ After the **preIntercept** lifecycle comes the **intercept** lifecycle. This lif
 
 This lifecycle is useful for augmenting _standard_ web formats, where Greenwood can handle resolving and serving the standard contents, allowing plugins to handle any one-off transformations.
 
-A good example of this is [Greenwood's Import Text plugin](https://github.com/ProjectEvergreen/greenwood/blob/master/packages/plugin-import-text/src/index.js) which can take a standard web format like CSS, and convert it onto a standard ES Module when a `?type=text` is added to any `import`, which would be useful for CSS-in-JS use cases, for example:
+A good example of this is [Greenwood's Import Text plugin](https://github.com/ProjectEvergreen/greenwood/blob/master/packages/plugin-import-text/src/index.js) which can take a standard web format like CSS, and convert it into a standard ES Module when a `?type=text` is added to any `import`, which would be useful for CSS-in-JS use cases, for example:
 
 <!-- eslint-disable no-unused-vars -->
 
