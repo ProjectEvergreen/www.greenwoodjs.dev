@@ -30,7 +30,42 @@ If you are building an e-commerce shop or a catalog-like site, SSR would be a go
 
 ## Prerendering
 
-Prerendering is a feature of Greenwood by which custom element definitions (be it with WCC, Lit, or a custom renderer) can be executed and run once at build time through a "single pass" render. It can be combined with any of the above strategies. This makes custom elements a powerful, JavaScript based templating system, using the web standards you already know.
+Prerendering allows Greenwood to render your Web Components on the server using WCC, Lit, or a custom renderer. When the [`prerender` configuration](/docs/reference/configuration/#prerender) is enabled, Greenwood renders your components during development and at build time.
+
+You can combine prerendering with any of the rendering strategies above, making Web Components a powerful JavaScript-based templating system using the web standards you already know.
+
+### Isomorphic Code
+
+Components and scripts executed during prerendering should be **isomorphic**, meaning they can run in both the browser and on the server. This includes code in imported dependencies and at the top level of a module, as well as lifecycle methods like `connectedCallback`.
+
+Use [`globalThis`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis) to reference globals instead of assuming `window` or `self` exists. **globalThis** provides access to the global object across environments, but does not make browser-only APIs available on the server. Use feature detection or optional chaining to skip browser-only enhancements when an API is unavailable:
+
+<!-- prettier-ignore-start -->
+
+<app-ctc-block variant="snippet">
+
+  ```js
+  globalThis.addEventListener?.("resize", () => {
+    // Update the UI in response to browser resize events.
+  });
+
+  if (typeof globalThis.matchMedia === "function") {
+    const prefersReducedMotion = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Only enable animations when the browser supports this API and motion is allowed.
+    if (!prefersReducedMotion.matches) {
+      // Set up animations here.
+    }
+  }
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
+Greenwood provides [minimal DOM emulation](/docs/reference/appendix/#dom-emulation) for rendering initial HTML on the server. When adding interactivity in the browser, account for existing markup, such as an existing shadow root. For components that require a browser, see the [SSR escape hatch](/docs/reference/appendix/#ssr-escape-hatch) and for components that only produce HTML and CSS, use [static optimization](/docs/reference/configuration/#optimization) to omit their scripts at runtime in the browser.
+
+> Browser-based custom renderers, such as the Puppeteer plugin, only support build-time pre-rendering.
 
 ### Static Optimization
 
