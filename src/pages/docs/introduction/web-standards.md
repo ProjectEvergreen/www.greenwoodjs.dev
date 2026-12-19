@@ -149,7 +149,7 @@ Some known issues / examples observed so far include:
 
 ---
 
-In cases where this issu may prevent scripts from resolving in the browser, you can create an import map programmatically and use a [Resource plugin](/docs/reference/plugins-api/#resource) to add it to your page HTML.
+In cases where this issue may prevent scripts from resolving in the browser, you can create an import map programmatically and use a [Resource plugin](/docs/reference/plugins-api/#resource) to add it to your page HTML.
 
 The below example demonstrates adding supplemental custom import map entries for [**heroicons**](https://heroicons.com/) SVG icons.
 
@@ -171,8 +171,8 @@ function generateImportMap() {
     }).forEach((file) => {
       const resolved = new URL(`./${PACKAGE_NAME}/${file}`, NODE_MODULES_LOCATION);
 
-      // add the query param for import raw plugin support
-      importMap.set(`${PACKAGE_NAME}/${file}?type=raw`, `/~${resolved.pathname}?type=raw`);
+      // add the query param for import text plugin support
+      importMap.set(`${PACKAGE_NAME}/${file}?type=text`, `/~${resolved.pathname}?type=text`);
     });
   }
 
@@ -198,7 +198,11 @@ class HeroiconsImportMap {
 
   async intercept(url, request, response) {
     const body = await response.text();
-    const newBody = mergeImportMap(body, generateImportMap());
+    const newBody = mergeImportMap(
+      body,
+      { imports: generateImportMap() },
+      this.compilation.config.polyfills.importMaps,
+    );
 
     return new Response(newBody);
   }
@@ -217,7 +221,7 @@ export function heroiconsImportMapPlugin() {
 This will now allow usage of bare specifiers from a client-side JavaScript file:
 
 ```js
-import pauseSvg from "heroicons/24/solid/pause.svg?type=raw";
+import pauseSvg from "heroicons/24/solid/pause.svg?type=text";
 
 console.log({ pauseSvg });
 ```

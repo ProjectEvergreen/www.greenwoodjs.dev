@@ -262,7 +262,7 @@ In this example we are handling for CSS Module scripts:
           id.endsWith(".css") &&
           !id.endsWith(".module.css")
         ) {
-          // append .type to the end of Constructable Stylesheet file paths so that they are not automatically precessed by Vite's default pipeline
+          // append .type to the end of Constructable Stylesheet file paths so that they are not automatically processed by Vite's default pipeline
           return path.join(path.dirname(importer), `${id}.type`);
         }
       },
@@ -304,7 +304,7 @@ Phew, should be all set now.
 
 If you're using one of Greenwood's [resource plugins](/docs/plugins/), you'll want to update the _vite.config.js_ file with a plugin that can leverage Greenwood's plugins to automatically handle custom transformations.
 
-For example, if you're using Greenwood's [Raw Plugin](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-import-raw), you'll need to create a wrapping Vite plugin to handle this transformation.
+For example, if you're using Greenwood's [Import Text Plugin](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-import-text), you'll need to create a wrapping Vite plugin to handle this transformation.
 
 <!-- prettier-ignore-start -->
 
@@ -315,7 +315,7 @@ For example, if you're using Greenwood's [Raw Plugin](https://github.com/Project
   import fs from "node:fs/promises";
   import path from 'node:path';
   // 1) import the greenwood plugin and lifecycle helpers
-  import { greenwoodPluginImportRaw } from "@greenwood/plugin-import-raw";
+  import { greenwoodPluginImportText } from "@greenwood/plugin-import-text";
   import { readAndMergeConfig } from "@greenwood/cli/src/lifecycles/config.js";
   import { initContext } from "@greenwood/cli/src/lifecycles/context.js";
 
@@ -325,20 +325,20 @@ For example, if you're using Greenwood's [Raw Plugin](https://github.com/Project
   const compilation = { context, config };
 
   // 3) initialize the plugin
-  const rawResource = greenwoodPluginImportRaw()[0].provider(compilation);
+  const textResource = greenwoodPluginImportText()[0].provider(compilation);
 
   // 4) customize Vite
-  function transformRawImports() {
-    const hint = "?type=raw";
+  function transformTextImports() {
+    const hint = "?type=text";
 
     return {
-      name: "transform-raw-imports",
+      name: "transform-text-imports",
       enforce: "pre",
       resolveId: (id, importer) => {
         if (
           id.endsWith(hint)
         ) {
-          // append .type to the end of .css file paths so they are not automatically precessed by Vite's default CSS pipeline
+          // append .type to the end of .css file paths so they are not automatically processed by Vite's default CSS pipeline
           return path.join(path.dirname(importer), `${id.slice(0, id.indexOf(hint))}.type${hint}`);
         }
       },
@@ -346,7 +346,7 @@ For example, if you're using Greenwood's [Raw Plugin](https://github.com/Project
         if (id.endsWith(hint)) {
           const filename = id.slice(0, id.indexOf(`.type${hint}`));
           const contents = await fs.readFile(filename, "utf-8");
-          const response = await rawResource.intercept(new URL(`file://${filename}`), null, new Response(contents));
+          const response = await textResource.intercept(new URL(`file://${filename}`), null, new Response(contents));
           const body = await response.text();
 
           return body;
@@ -359,7 +359,7 @@ For example, if you're using Greenwood's [Raw Plugin](https://github.com/Project
     test: {/* ... */},
 
     // 5) add it the plugins option
-    plugins: [transformRawImports()],
+    plugins: [transformTextImports()],
   });
   ```
 
