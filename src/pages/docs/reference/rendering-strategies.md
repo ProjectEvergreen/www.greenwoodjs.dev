@@ -30,7 +30,9 @@ If you are building an e-commerce shop or a catalog-like site, SSR would be a go
 
 ## Prerendering
 
-Prerendering is a feature of Greenwood by which custom element definitions (be it with WCC, Lit, or a custom renderer) can be executed on the server through a "single pass" render. With the [`prerender` configuration](/docs/reference/configuration/#prerender) enabled, Greenwood does this during development as well as at build time. It can be combined with any of the above strategies. This makes custom elements a powerful, JavaScript based templating system, using the web standards you already know.
+Prerendering allows Greenwood to render your Web Components on the server using WCC, Lit, or a custom renderer. When the [`prerender` configuration](/docs/reference/configuration/#prerender) is enabled, Greenwood renders your components during development and at build time.
+
+You can combine prerendering with any of the rendering strategies above, making Web Components a powerful JavaScript-based templating system using the web standards you already know.
 
 ### Isomorphic Code
 

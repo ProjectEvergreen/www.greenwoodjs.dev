@@ -176,7 +176,9 @@ While not all DOM APIs are supported, in general you can still use them and comb
 
 ### SSR Escape Hatch
 
-If you want to opt-out an entire `connectedCallback` from being run during development prerendering, build, or SSR (say a component completely dependent on a live DOM), you can check for `globalThis.window`. Keep browser-only setup inside the guard so it is not executed when the module is imported on the server. For components that can render initial HTML on the server, prefer [isomorphic code and feature detection](/docs/reference/rendering-strategies/#isomorphic-code) so only the browser-only enhancements are skipped.
+If your component depends entirely on a live DOM, you can check for `globalThis.window` to skip the contents of `connectedCallback` during server-side rendering and prerendering. Keep browser-only setup inside this guard so it isn't executed when the module is imported on the server.
+
+For components that can render initial HTML on the server, prefer [isomorphic code and feature detection](/docs/reference/rendering-strategies/#isomorphic-code) so only the browser-only enhancements are skipped.
 
 This can be useful when components are very DOM heavy, like querying the DOM and setting up event handlers:
 
