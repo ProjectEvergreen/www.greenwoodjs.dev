@@ -73,12 +73,14 @@ import { resolve } from "@greenwood/cli/src/lib/vendor/import-meta-resolve.js";
 // a file shipped with this plugin (observe the relative path)
 const clientUrl = new URL("./client.js", import.meta.url);
 
-// a dependency owned by this plugin (installed through it's own package.json)
+// a dependency owned by this plugin (installed through its own package.json)
 const polyfillsUrl = resolve("@webcomponents/webcomponentsjs", import.meta.url);
 
 // a user-configured dependency (like with Greenwood's markdown plugin which supports user installed packages)
 const rehypeUrl = resolve("rehype-slug", compilation.context.projectDirectory);
 ```
+
+<!-- eslint-enable no-unused-vars, no-undef -->
 
 When adding [import map entries](/docs/introduction/web-standards/#import-maps), preserve these resolved locations so the correct files are used even in monorepos or when multiple package versions are installed.
 

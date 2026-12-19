@@ -108,7 +108,7 @@ During local development, Greenwood serves all resources to your browser unbundl
 
 Each dependency is resolved from the package that declares it. Greenwood uses import map **scopes** when packages need different versions of the same dependency, so their browser imports respect those relationships too. This helps support monorepos and nested dependency layouts without requiring every package to be installed in a single top-level _node_modules_ directory.
 
-Below is a simplified sample of an import map generated after installing **lit**. The generated `/~` URLs preserve the resolved file locations which; the actual paths and any scopes depend on your installation.
+Below is a simplified example of an import map generated after installing **lit**. The `/~` URLs preserve the resolved file locations. The actual paths and scopes depend on your installation.
 
 ```html
 <html>
@@ -130,11 +130,9 @@ Below is a simplified sample of an import map generated after installing **lit**
 </html>
 ```
 
-To generate this map, Greenwood first checks each package's [**exports**](https://nodejs.org/api/packages.html#package-entry-points) field, then looks for a **module** field, and finally a **main** field. If none of these fields are found, Greenwood will log some diagnostics information. For **exports** field, Greenwood supports the following [conditions](https://nodejs.org/api/packages.html#conditional-exports) in this priority order:
+Greenwood checks each package's [**exports**](https://nodejs.org/api/packages.html#package-entry-points) field for available entry points. When resolving [conditional exports](https://nodejs.org/api/packages.html#conditional-exports), Greenwood supports **browser**, **import**, **module-sync**, and **default** in the order they appear in the package's _package.json_.
 
-1. **import**
-1. **module-sync**
-1. **default**
+If a package does not define **exports**, Greenwood checks **module**, then **main**, and finally looks for an _index.js_ file at the package root.
 
 ### Peer Dependencies
 
