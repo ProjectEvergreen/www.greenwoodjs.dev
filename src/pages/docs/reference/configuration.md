@@ -114,7 +114,7 @@ Configuration for Greenwood's development server is available using the `devServ
 
 - **extensions**: Provide an array of extensions to watch for changes and reload the live server with. By default, Greenwood will already watch all "standard" web assets (HTML, CSS, JS, etc) it supports by default, as well as any extensions set by [resource plugins](/docs/reference/plugins-api/#resource) you are using in your _greenwood.config.js_.
 - **hud**: The HUD option ([_head-up display_](https://en.wikipedia.org/wiki/Head-up_display)) is some additional HTML added to your site's page when Greenwood wants to help provide information to you in the browser. For example, if your HTML is detected as malformed, which could break the parser. Set this to `false` if you would like to turn it off.
-- **port**: Pick a different port when starting the dev server
+- **port**: Set the preferred port when starting the dev server (default: `1984`). If the port is already in use, Greenwood tries the next higher port until an available one is found.
 - **proxy**: A set of paths to match and re-route to other hosts. Highest specificity should go at the end.
 
 Below is an example configuration:
@@ -381,7 +381,7 @@ export default {
 
 ## Port
 
-Unlike the port option for `devServer` configuration, this option allows you to configure the port that your production server will run on when running `greenwood serve`.
+Unlike the port option for [`devServer`](#dev-server) configuration, this option sets the preferred port for your production server when running `greenwood serve` (default: `8080`). If the port is already in use, Greenwood tries the next higher port until an available one is found.
 
 <!-- prettier-ignore-start -->
 
