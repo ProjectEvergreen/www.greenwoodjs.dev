@@ -104,9 +104,11 @@ export async function handler(request) {
 
 ## Import Maps
 
-During local development, Greenwood serves all resources to your browser unbundled right off disk using efficient [E-Tag caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag). [**Import Maps**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) allow bare specifiers for ESM compatible packages installed from npm to work natively in the browser. When Greenwood sees a package in the **dependency** field of your _package.json_, Greenwood will walk all your dependencies and build up an import map to be injected into the `<head>` of your HTML automatically, in conjunction with Greenwood's dev server.
+During local development, Greenwood serves all resources to your browser unbundled right off disk using efficient [E-Tag caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag). [**Import Maps**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) allow bare specifiers for ESM compatible packages installed from npm to work natively in the browser. Starting with the **dependencies** field of your project's _package.json_, Greenwood walks the installed dependency tree and automatically injects an import map into the `<head>` of your HTML.
 
-Below is a sample of an import map that would be generated after having installed the **lit** package:
+Each dependency is resolved from the package that declares it. Greenwood uses import map **scopes** when packages need different versions of the same dependency, so their browser imports respect those relationships too. This helps support monorepos and nested dependency layouts without requiring every package to be installed in a single top-level _node_modules_ directory.
+
+Below is a simplified example of an import map generated after installing **lit**. The `/~` URLs preserve the resolved file locations. The actual paths and scopes depend on your installation.
 
 ```html
 <html>
@@ -114,9 +116,9 @@ Below is a sample of an import map that would be generated after having installe
     <script type="importmap">
       {
         "imports": {
-          "lit": "/node_modules/lit/index.js",
-          "lit-html": "/node_modules/lit-html/lit-html.js",
-          "lit-element": "/node_modules/lit-element/index.js",
+          "lit": "/~/path/to/project/node_modules/lit/index.js",
+          "lit-html": "/~/path/to/project/node_modules/lit-html/lit-html.js",
+          "lit-element": "/~/path/to/project/node_modules/lit-element/index.js",
           "...": "..."
         }
       }
@@ -128,11 +130,13 @@ Below is a sample of an import map that would be generated after having installe
 </html>
 ```
 
-To generate this map, Greenwood first checks each package's [**exports**](https://nodejs.org/api/packages.html#package-entry-points) field, then looks for a **module** field, and finally a **main** field. If none of these fields are found, Greenwood will log some diagnostics information. For **exports** field, Greenwood supports the following [conditions](https://nodejs.org/api/packages.html#conditional-exports) in this priority order:
+Greenwood checks each package's [**exports**](https://nodejs.org/api/packages.html#package-entry-points) field for available entry points. When resolving [conditional exports](https://nodejs.org/api/packages.html#conditional-exports), Greenwood supports **browser**, **import**, **module-sync**, and **default** in the order they appear in the package's _package.json_.
 
-1. **import**
-1. **module-sync**
-1. **default**
+If a package does not define **exports**, Greenwood checks **module**, then **main**, and finally looks for an _index.js_ file at the package root.
+
+### Peer Dependencies
+
+Greenwood also includes installed **peer dependencies** that are available to the packages that declare them. Your package manager controls whether these are installed automatically. If a required peer is missing, install a compatible version in your project. Optional peers can be absent. Greenwood generates mappings for installed packages but does not install dependencies for you.
 
 ### Compatibility
 
