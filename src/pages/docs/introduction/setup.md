@@ -8,7 +8,7 @@ tocHeading: 2
 
 Greenwood has a few options for getting a new project started. You can also check out our [_Getting Started_ guide](/guides/getting-started/) for a full walk-through of creating a simple blog site with Greenwood.
 
-Greenwood supports NodeJS LTS version >= 24.13.1.
+Greenwood requires Node.js v24.13.1 or later. We recommend using the latest LTS release.
 
 ## Init
 
