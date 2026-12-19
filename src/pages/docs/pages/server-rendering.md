@@ -200,6 +200,8 @@ You can pull in data from Greenwood's [compilation](/docs/reference/appendix/#co
 
 Any Greenwood [supported frontmatter](/docs/content-as-data/frontmatter/) can be returned here, including the [collection key](/docs/content-as-data/collections/). _This is only run once when the server is started_ to populate pages metadata, which is helpful if you want your dynamic route to show up in a collection with other static pages. You can even define a `layout` and reuse all your existing [layouts](/docs/pages/layouts/), even for server routes!
 
+You can also return the page-level [`prerender`](#prerender) and [`staticExport`](#static-export) options.
+
 <!-- prettier-ignore-start -->
 
 <app-ctc-block variant="snippet" heading="src/pages/my-page.js">
@@ -269,6 +271,8 @@ The below example would serve all routes matching `/blog/<slug>/`:
 ## Dynamic Prerendering
 
 Building on top of Dynamic Routing, you can opt to generate all your dynamic routes as static HTML instead, using `getStaticPaths` and optionally `getStaticParams`. For `getStaticPaths`, an array of objects must be returned with at least one property matching the value inside the brackets. `getStaticParams` can be used to augment the properties within the params object passed in via constructor props.
+
+Routes using `getStaticPaths` emit static HTML regardless of the `staticExport` setting. To also execute browser JavaScript included in these pages and their layouts at build time, enable [`prerender`](#prerender).
 
 See the following example, which will generate N number of static HTML files for each item returned by `getStaticPaths`:
 
@@ -395,7 +399,7 @@ If using TypeScript, Greenwood provides helpers for inferring the types of `getS
 
 ### Prerender
 
-To export a single SSR route as just static HTML (no request time handling), you can export a **prerender** option from your page, set to `true`.
+To execute browser JavaScript included in an SSR page's application shell at build time, such as header or footer Web Components loaded through `<script>` tags, export **prerender** set to `true`.
 
 <!-- prettier-ignore-start -->
 
@@ -409,9 +413,54 @@ To export a single SSR route as just static HTML (no request time handling), you
 
 <!-- prettier-ignore-end -->
 
-So for example, _/pages/artist.js_ would render out as _/artists/index.html_ and would work with standard static hosting.
+You can also return `prerender` from `getFrontmatter`. Use `false` to opt a page out when the [prerender configuration](/docs/reference/configuration/#prerender) is enabled for your project.
 
-> You can enable this for all pages using the [prerender configuration](/docs/reference/configuration/#prerender) option.
+### Static Export
+
+To export a single SSR route as static HTML with no request-time handling, export **staticExport** set to `true`.
+
+<!-- prettier-ignore-start -->
+
+<app-ctc-block variant="snippet" heading="src/pages/artists.js">
+
+  ```js
+  export const staticExport = true;
+
+  export function getBody() {
+    return "<h1>Artists</h1>";
+  }
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
+This emits _public/artists/index.html_ and works with standard static hosting. The page content is generated during the build, so changes to its data require a rebuild.
+
+Alternatively, return the option from `getFrontmatter`. For example, if [static export is enabled for your project](/docs/reference/configuration/#static-export), you can keep one route dynamic:
+
+<!-- prettier-ignore-start -->
+
+<app-ctc-block variant="snippet" heading="src/pages/account.js">
+
+  ```js
+  export function getFrontmatter() {
+    return {
+      staticExport: false,
+      prerender: true,
+    };
+  }
+
+  export function getBody() {
+    return `<h1>Account</h1><p>Rendered at ${new Date().toISOString()}</p>`;
+  }
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
+> For both **prerender** and **staticExport**, an explicit page export takes precedence over **getFrontmatter**, which takes precedence over the project configuration. Enable both if you want static HTML that also includes the rendered output of those scripts.
 
 ### Isolation Mode
 
@@ -471,7 +520,7 @@ For request handling, Greenwood will pass a native `Request` object and a Greenw
 
 ## Custom Imports
 
-To use custom imports (non JavaScript resources) on the server side for prerendering or SSR use cases, you will need to invoke Greenwood using **NodeJS** from the CLI and pass the [`--import` flag](https://nodejs.org/api/module.html#enabling) to NodeJS along with the path to Greenwood's provided register function. _**This feature requires NodeJS version `>=21.10.0`**_.
+To use custom imports (non JavaScript resources) on the server side for prerendering or SSR use cases, you will need to invoke Greenwood using **NodeJS** from the CLI and pass the [`--import` flag](https://nodejs.org/api/module.html#enabling) to NodeJS along with the path to Greenwood's provided register function.
 
 <!-- prettier-ignore-start -->
 

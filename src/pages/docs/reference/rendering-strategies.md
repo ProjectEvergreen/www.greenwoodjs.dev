@@ -18,13 +18,15 @@ If you are building data or interaction heavy applications, or your data is very
 
 ## SSG
 
-Static Site Generation (SSG) is an approach characterized by building your pages and content ahead of time, typically deploying to just a CDN. If your project is very content heavy, but it doesn't change often, or you want to author in markdown, then this is a great choice. Static hosting like [**Netlify**](/guides/hosting/netlify/) or [**Vercel**](/guides/hosting/netlify/) just works out of the box with Greenwood, no additional configuration needed.
+Static Site Generation (SSG) is an approach characterized by building your pages and content ahead of time, typically deploying to just a CDN. If your project is very content heavy, but it doesn't change often, or you want to author in markdown, then this is a great choice. Static hosting like [**Netlify**](/guides/hosting/netlify/) or [**Vercel**](/guides/hosting/vercel/) just works out of the box with Greenwood, no additional configuration needed.
+
+You can also use the [server rendering APIs](/docs/pages/server-rendering/) to author pages and generate them as static HTML at build time with [`staticExport`](/docs/reference/configuration/#static-export). This effectively makes an SSR page SSG.
 
 If you are building a documentation site, portfolio, blog, or marketing pages, SSG is a great option.
 
 ## SSR
 
-Server-Side Rendering (SSR) is a great choice when you might need to combine the needs of SEO with dynamic data that needs to be rendered out on each request, or your content is starting to change more frequently. You can self-host or Dockerize your own Greenwood server, or use one our adapters to deploy to a serverless provider like Netlify or Vercel.
+Server-Side Rendering (SSR) is a great choice when you might need to combine the needs of SEO with dynamic data that needs to be rendered out on each request, or your content changes frequently. You can self-host or Dockerize your own Greenwood server, or use one of our adapters to deploy to a serverless provider like Netlify or Vercel.
 
 If you are building an e-commerce shop or a catalog-like site, SSR would be a good choice.
 
@@ -140,20 +142,17 @@ For example, creating a list of blog posts for a blog landing page, based on all
 
 Now you will have list of all your blog posts, automatically generated and formatted from your own content, kept up to date with every change. All with no runtime JavaScript!
 
-### SSR
+### Prerendering SSR Pages
 
-You can emit SSR pages as pure HTML on an opt-in basis by setting the `prerender` flag in the file (or for all pages in your _greenwood.config.js_):
+For SSR pages, [`prerender`](/docs/reference/configuration/#prerender) controls whether Greenwood runs browser JavaScript at build time. [`staticExport`](/docs/reference/configuration/#static-export) controls whether Greenwood generates the page content at build time or on each request.
 
-<!-- prettier-ignore-start -->
+| prerender | staticExport | Result for an SSR page                                                                                                           |
+| --------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| false     | false        | Greenwood renders the page content on each request.                                                                              |
+| true      | false        | Greenwood prerenders the application shell at build time and renders the page content on each request.                           |
+| false     | true         | Greenwood generates static HTML at build time without running browser JavaScript.                                                |
+| true      | true         | Greenwood generates static HTML at build time, including the rendered output of Web Components loaded by page or layout scripts. |
 
-<app-ctc-block variant="snippet">
-
-  ```js
-  export const prerender = true;
-  ```
-
-</app-ctc-block>
-
-<!-- prettier-ignore-end -->
+Pages that use [`getStaticPaths`](/docs/pages/server-rendering/#dynamic-prerendering) generate static HTML regardless of the `staticExport` setting.
 
 > If you need more robust support for executing JavaScript at build time, you can consider using our [Puppeteer plugin](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-renderer-puppeteer), or [create your own custom implementation](/docs/reference/plugins-api/#custom-implementation), say for using JSDOM instead.
