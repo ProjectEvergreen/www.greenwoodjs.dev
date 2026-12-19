@@ -389,7 +389,7 @@ If using TypeScript, Greenwood provides helpers for inferring the types of `getS
 
 <!-- prettier-ignore-end -->
 
-> **Note:** Dynamic route parameters preserve their original values, including spaces, non-ASCII characters, and literal `%` signs. For example, `params: { slug: "café" }` generates _/blog/café/index.html_ on disk, and your page receives `café` as the parameter value. The corresponding URL may appear as `/blog/caf%C3%A9/` in the browser.
+> Dynamic route parameters preserve their original values, including spaces, non-ASCII characters, and literal `%` signs. For example, `params: { slug: "café" }` generates _/blog/café/index.html_ on disk, and your page receives `café` as the parameter value. The corresponding URL may appear as `/blog/caf%C3%A9/` in the browser.
 
 ## Options
 
