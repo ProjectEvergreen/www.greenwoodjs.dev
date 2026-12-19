@@ -405,6 +405,35 @@ Custom renderers using `customUrl` are responsible for managing their own preren
 
 Use the `runWithConcurrency` helper from _@greenwood/cli/src/lib/async-utils.js_, as the Puppeteer renderer does. It takes three arguments: the pages to process, the concurrency limit from `compilation.config.concurrency`, and an async function to render each page. Await `runWithConcurrency` and, within that function, await the provided callback with the rendered HTML. This keeps both rendering and callback processing within the configured limit.
 
+In this example, `renderPage` represents your custom rendering logic.
+
+<!-- prettier-ignore-start -->
+
+<app-ctc-block variant="snippet" heading="my-renderer.js">
+
+  ```js
+  import { runWithConcurrency } from "@greenwood/cli/src/lib/async-utils.js";
+
+  async function renderPage(page) {
+    // Replace this placeholder with your rendering logic.
+    return `<html><body><h1>${page.route}</h1></body></html>`;
+  }
+
+  export default async function (compilation, callback) {
+    const { graph, config } = compilation;
+
+    await runWithConcurrency(graph, config.concurrency, async (page) => {
+      const html = await renderPage(page);
+
+      await callback(page, html);
+    });
+  }
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
 ## Resource
 
 Resource plugins allow for the manipulation and transformation of files served and bundled by Greenwood. Whether you need to support a file with a custom extension or transform the contents of a file from one type to the other, resource plugins provide the lifecycle hooks into Greenwood to enable these customizations. Examples from Greenwood's own plugin system include:
