@@ -451,7 +451,7 @@ Code executed during prerendering should be isomorphic, meaning it can run safel
 
 ## Static Export
 
-When set to `true` (default is `false`), Greenwood executes SSR routes at build time and emits them as static HTML files instead of request time SSR bundles. This is useful when you want to author with SSR but deploy as SSG for pure static hosting.
+When set to `true`, Greenwood renders SSR pages at build time and outputs static HTML files. This allows you to use Greenwood's server rendering APIs while deploying to a static hosting provider. Changes to the underlying data require a new build. The default is `false`.
 
 <!-- prettier-ignore-start -->
 
