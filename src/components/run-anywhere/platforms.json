@@ -20,6 +20,11 @@
     "link": "/guides/hosting/#self-hosting"
   },
   {
+    "label": "Deno",
+    "icon": "deno",
+    "link": "/docs/introduction/setup/#deno-experimental"
+  },
+  {
     "label": "AWS",
     "icon": "aws",
     "link": "/guides/hosting/aws/"

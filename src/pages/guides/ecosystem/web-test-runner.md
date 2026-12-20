@@ -32,6 +32,10 @@ For the sake of this guide, we will be covering a minimal setup but you are free
    pnpm add -D @web/test-runner @web/test-runner-junit-reporter
    ```
 
+   ```shell
+   deno add --dev npm:@web/test-runner npm:@web/test-runner-junit-reporter
+   ```
+
    </app-ctc-block>
 
    <!-- prettier-ignore-end -->
@@ -52,6 +56,10 @@ For the sake of this guide, we will be covering a minimal setup but you are free
 
    ```shell
    pnpm add -D @esm-bundle/chai
+   ```
+
+   ```shell
+   deno add --dev npm:@esm-bundle/chai
    ```
 
    </app-ctc-block>

@@ -31,6 +31,10 @@ You can use your favorite JavaScript package manager to install this package.
   pnpm add -D @greenwood/plugin-css-modules
   ```
 
+  ```shell
+  deno add --dev npm:@greenwood/plugin-css-modules
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->

@@ -33,6 +33,10 @@ As with most libraries, just install **lit** with your favorite package manager 
   pnpm add lit
   ```
 
+  ```shell
+  deno add npm:lit
+  ```
+
 </app-ctc-block>
 
 <!-- prettier-ignore-end -->
