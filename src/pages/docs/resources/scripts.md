@@ -112,7 +112,7 @@ Below is an example of using a bare specifier in a JavaScript file:
 
 <!-- prettier-ignore-end -->
 
-You can reference packages directly from a `<script>` tag by starting the path with the **/node_modules/** shortcut. Greenwood resolves the package from your project directory, so the shortcut does not require a literal _node_modules/_ directory inside your source workspace. This is useful in monorepos where dependencies may be installed in a parent directory.
+You can reference a file inside an installed package from a `<script>` tag using the **/node_modules/** shortcut. Greenwood resolves the package from your project directory, even when it is linked or installed in a parent directory in a monorepo. The package does not need a JavaScript entry point for you to access its files.
 
 <!-- prettier-ignore-start -->
 
@@ -139,7 +139,16 @@ You can reference packages directly from a `<script>` tag by starting the path w
 <!-- prettier-ignore-end -->
 
 > Relative paths will also work in this context if you are comfortable resolving the full path to _node_modules_ on your own, e.g.
-> `<script src="../../node_modules/htmx.org/dist/htmx.js"></script>`
+>
+> ```html
+> <script src="../../node_modules/htmx.org/dist/htmx.js"></script>
+> ```
+
+Use `/node_modules/` to reference a package asset in your code. URLs starting with `/~` point to a specific file that Greenwood or a plugin has already resolved.
+
+## Import Aliases
+
+You can define [import aliases](/docs/introduction/web-standards/#import-aliases) for local browser modules in the **imports** field of your project's _package.json_.
 
 ## Prerendering
 

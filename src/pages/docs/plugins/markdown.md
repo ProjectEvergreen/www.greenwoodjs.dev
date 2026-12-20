@@ -157,17 +157,42 @@ If you need to pass options to a markdown plugin, you can use object syntax with
 
 Although Greenwood does not provide any syntax highlighting by default, you can add support for [**Prism**](https://prismjs.com/), for example.
 
-Just install `@mapbox/rehype-prism` via **npm** and pass it as a [markdown plugin](/docs/reference/configuration/#markdown) in your configuration file:
+Install `@mapbox/rehype-prism`:
+
+<!-- prettier-ignore-start -->
+<app-ctc-block variant="runners">
+
+  ```shell
+  npm i -D @mapbox/rehype-prism
+  ```
+
+  ```shell
+  yarn add @mapbox/rehype-prism --dev
+  ```
+
+  ```shell
+  pnpm add -D @mapbox/rehype-prism
+  ```
+
+  ```shell
+  deno add --dev npm:@mapbox/rehype-prism
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
+Then add it to the Markdown plugin's [`plugins` option](#plugins) in your _greenwood.config.js_:
 
 <!-- prettier-ignore-start -->
 
 <app-ctc-block variant="snippet" heading="greenwood.config.js">
 
   ```js
+  import { greenwoodPluginMarkdown } from "@greenwood/plugin-markdown";
+
   export default {
-    markdown: {
-      plugins: ["@mapbox/rehype-prism"],
-    },
+    plugins: [greenwoodPluginMarkdown({ plugins: ["@mapbox/rehype-prism"] })],
   };
   ```
 
@@ -182,7 +207,7 @@ And then include a [Prism theme](https://prismjs.com/examples.html) from a CSS f
 <app-ctc-block variant="snippet" heading="src/theme.css ">
 
   ```css
-  @import url("../node_modules/prismjs/themes/prism-tomorrow.css");
+  @import url("/node_modules/prismjs/themes/prism-tomorrow.css");
   ```
 
 </app-ctc-block>
