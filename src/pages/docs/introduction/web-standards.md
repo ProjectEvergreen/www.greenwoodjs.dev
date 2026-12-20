@@ -188,13 +188,11 @@ Greenwood adds the following entries alongside the dependency mappings in your p
 
 ### Compatibility
 
-Packages need a supported JavaScript entry point to receive an automatic browser import mapping. Locating a package's directory for assets is a separate operation and does not require such an entry point. Greenwood reports diagnostics when it cannot create a mapping or resolve a dependency.
+Greenwood can locate a package's assets even when it can't add the package name to the browser's import map. Here are a few examples of what you might see when resolving packages.
 
-For example:
-
-- `WARNING: No supported entry point detected` can appear for type-only packages such as `@types/trusted-types`, or packages that primarily ship assets. Their files can still be referenced with the `/node_modules/` shortcut.
-- `ERR_MODULE_NOT_FOUND` indicates that a dependency could not be resolved from the package that declares it.
-- `ERR_PACKAGE_PATH_NOT_EXPORTED` can occur when resolving a module entry point that a package does not expose. A package that exports only subpaths should be imported through one of those exported subpaths. Package-root asset lookup does not require a root `"."` export.
+- `WARNING: No supported entry point detected` — Greenwood skips the import map entry for packages such as [`@types/trusted-types@2.0.7`](https://unpkg.com/browse/@types/trusted-types@2.0.7/package.json) and [`font-awesome@4.7.0`](https://unpkg.com/browse/font-awesome@4.7.0/package.json). Neither provides a JavaScript entry point. You can still load the Font Awesome stylesheet with `/node_modules/font-awesome/css/font-awesome.css`.
+- `ERR_MODULE_NOT_FOUND` — Greenwood couldn't find a dependency from the package that declares it. Check the package name and make sure the dependency is installed.
+- `ERR_PACKAGE_PATH_NOT_EXPORTED` — Resolving [`geist@1.3.1`](https://github.com/vercel/geist-font/issues/150) or [`@libsql/core@0.14.0`](https://github.com/thescientist13/import-meta-resolve-demo#no-main-exports-map-entry-point-err_package_path_not_exported) by package name alone throws this error in Node.js because neither version exports a root entry (`"."`). Greenwood still maps the subpaths these packages export, such as `geist/font` and `@libsql/core/config`.
 
 ---
 

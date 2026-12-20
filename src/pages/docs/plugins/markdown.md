@@ -157,7 +157,32 @@ If you need to pass options to a markdown plugin, you can use object syntax with
 
 Although Greenwood does not provide any syntax highlighting by default, you can add support for [**Prism**](https://prismjs.com/), for example.
 
-Install `@mapbox/rehype-prism` and add it to the Markdown plugin's [`plugins` option](#plugins) in your _greenwood.config.js_:
+Install `@mapbox/rehype-prism`:
+
+<!-- prettier-ignore-start -->
+<app-ctc-block variant="runners">
+
+  ```shell
+  npm i -D @mapbox/rehype-prism
+  ```
+
+  ```shell
+  yarn add @mapbox/rehype-prism --dev
+  ```
+
+  ```shell
+  pnpm add -D @mapbox/rehype-prism
+  ```
+
+  ```shell
+  deno add --dev npm:@mapbox/rehype-prism
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
+Then add it to the Markdown plugin's [`plugins` option](#plugins) in your _greenwood.config.js_:
 
 <!-- prettier-ignore-start -->
 
