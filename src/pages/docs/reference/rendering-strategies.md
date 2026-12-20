@@ -65,13 +65,17 @@ Use [`globalThis`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Refer
 
 <!-- prettier-ignore-end -->
 
-Greenwood provides [minimal DOM emulation](/docs/reference/appendix/#dom-emulation) for rendering initial HTML on the server. When adding interactivity in the browser, account for existing markup, such as an existing shadow root. For components that require a browser, see the [SSR escape hatch](/docs/reference/appendix/#ssr-escape-hatch) and for components that only produce HTML and CSS, use [static optimization](/docs/reference/configuration/#optimization) to omit their scripts at runtime in the browser.
+Greenwood provides [minimal DOM emulation](/docs/reference/appendix/#dom-emulation) for rendering initial HTML on the server. If a component requires a browser, see the [SSR escape hatch](/docs/reference/appendix/#ssr-escape-hatch).
+
+If the browser loads a component's script after prerendering, lifecycle callbacks like `connectedCallback` can run again. To avoid rendering the same content twice, check for existing markup, such as a shadow root, or use your renderer's hydration support, as in [Lit SSR](/docs/plugins/lit-ssr/).
 
 > Browser-based custom renderers, such as the Puppeteer plugin, only support build-time pre-rendering.
 
 ### Static Optimization
 
-For example, creating a list of blog posts for a blog landing page, based on all the content in your project's pages directory:
+If a component only produces HTML and CSS, use [static optimization](/docs/reference/configuration/#optimization) to omit its script from the HTML sent to the browser. The script still runs during prerendering, so it must be safe to run on the server.
+
+For example, you can generate a list of blog posts from the content in your project's pages directory:
 
 <!-- Prettier has a hard time indenting lists with code fences I guess... :/ -->
 <!-- https://github.com/prettier/prettier/issues/3459 -->
@@ -140,13 +144,7 @@ For example, creating a list of blog posts for a blog landing page, based on all
 
 <!-- prettier-ignore-end -->
 
-Now you will have list of all your blog posts, automatically generated and formatted from your own content, kept up to date with every change. All with no runtime JavaScript!
-
-> [Static optimization](/docs/reference/configuration/#optimization) controls whether scripts are delivered to the browser after prerendering. It does not change which scripts execute during prerendering or make otherwise incompatible code suitable for the server environment.
-
----
-
-If you do retain a component's script for client-side behavior, its lifecycle callbacks can run again in the browser against the prerendered HTML. To avoid rendering the same content twice, check for existing rendered content before updating it, or use your renderer's hydration support, such as [Lit's](/docs/plugins/lit-ssr/).
+Greenwood now generates the list of posts from your content without shipping the component's JavaScript to the browser.
 
 ### Prerendering SSR Pages
 
