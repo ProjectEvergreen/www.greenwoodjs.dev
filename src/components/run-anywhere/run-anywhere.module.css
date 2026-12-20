@@ -94,9 +94,15 @@
     text-align: center;
   }
 
+  .platformsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--size-fluid-2);
+    max-width: 900px;
+  }
+
   .platformBox {
-    display: inline-block;
-    width: 16%;
-    margin: 0 var(--size-fluid-2);
+    margin: 0;
   }
 }
