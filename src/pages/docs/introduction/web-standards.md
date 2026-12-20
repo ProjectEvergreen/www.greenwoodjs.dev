@@ -104,13 +104,9 @@ export async function handler(request) {
 
 ## Import Maps
 
-During local development, Greenwood serves all resources to your browser unbundled right off disk using [E-Tag caching headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag). [**Import Maps**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) allow bare specifiers for ESM compatible packages installed from npm to work natively in the browser. Greenwood walks the packages in the **dependencies** and **peerDependencies** fields of your _package.json_, along with their dependencies and peers, and builds up an import map to be injected into the `<head>` of your HTML automatically.
+During local development, Greenwood serves unbundled files from disk using [ETag caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/ETag). [**Import maps**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) let the browser resolve bare specifiers like `lit`. Greenwood walks the dependency tree starting with **dependencies** and **peerDependencies** in your project's _package.json_ and injects an import map into the `<head>` of your HTML.
 
-> Installed peer dependencies are resolved from the package that declares them. Your package manager is responsible for installing peers and Greenwood will report missing required peers and skips absent optional peers.
->
-> If your application imports a peer directly, best practice is to make sure it is declared as a dependency of your project.
-
-Each dependency is resolved from the package that declares it. Greenwood uses import map **scopes** when packages need different versions of the same dependency, so their browser imports respect those relationships too. This helps support monorepos and nested dependency layouts without requiring every package to be installed in a single top-level _node_modules_ directory.
+Greenwood resolves each dependency from the package that declares it. When packages use different versions of the same dependency, import map **scopes** tell the browser which version to load for each package. This also works in monorepos where dependencies may be installed in different directories.
 
 In this example, `some-lib` uses its own copy of Lit. The `/~` URLs preserve the resolved file locations. The actual paths and scopes depend on your installation.
 
@@ -146,11 +142,13 @@ If a package does not define **exports**, Greenwood checks **module**, then **ma
 
 ### Peer Dependencies
 
-Greenwood also includes installed **peer dependencies** that are available to the packages that declare them. Your package manager controls whether these are installed automatically. If a required peer is missing, install a compatible version in your project. Optional peers can be absent. Greenwood generates mappings for installed packages but does not install dependencies for you.
+Greenwood includes installed peer dependencies in the import map. Your package manager determines whether they are installed automatically. Greenwood reports missing required peers and skips missing optional peers.
+
+If your application imports a peer dependency directly, declare it in your project's **dependencies**.
 
 ### Import Aliases
 
-During development, Greenwood also translates local project aliases from your project's **imports** field into browser import map entries. Production bundles resolve aliases through the bundler, while server-side code uses module resolution at runtime.
+During development, Greenwood adds local aliases from the **imports** field in your project's _package.json_ to the browser's import map. The bundler resolves aliases for production builds, while server-side code resolves them at runtime.
 
 For example, a project with its source files in _src/_ can declare these aliases in its root _package.json_:
 
@@ -186,7 +184,7 @@ Greenwood adds the following entries alongside the dependency mappings in your p
 </script>
 ```
 
-> Conditional targets, package targets, arrays, and patterns that add or remove filename extensions are not translated and Greenwood reports a diagnostic in those situations. You can supply additional browser mappings yourself in HTML instead. Only aliases from the project's selected manifest are added, not private aliases declared by dependencies.
+> Greenwood maps local files and matching directory patterns like `#/*` and `./src/*`. It reports a diagnostic for conditional targets, package targets, arrays, or patterns that change file extensions. You can add those mappings manually in HTML. Each dependency's own aliases remain private to that package.
 
 ### Compatibility
 
@@ -202,7 +200,7 @@ For example:
 
 When a package needs additional browser mappings, you can create an import map programmatically and use a [Resource plugin](/docs/reference/plugins-api/#resource) to add it to your page HTML.
 
-The below example demonstrates adding supplemental custom import map entries for [**heroicons**](https://heroicons.com/) SVG icons.
+This example adds mappings for [Heroicons](https://heroicons.com/) SVG files so you can import them with the [Import Text plugin](/docs/plugins/text/).
 
 ```js
 import { getPackageRoot, mergeImportMap } from "@greenwood/cli/src/lib/node-modules-utils.js";
@@ -249,7 +247,7 @@ class HeroiconsImportMap {
       process.env.__GWD_COMMAND__ === "develop" &&
       protocol.startsWith("http") &&
       hasMatchingPageRoute &&
-      request.headers.get("Accept").indexOf("text/html") >= 0
+      (request.headers.get("Accept")?.includes("text/html") ?? false)
     );
   }
 

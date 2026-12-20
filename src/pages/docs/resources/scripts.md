@@ -144,25 +144,11 @@ You can reference a file inside an installed package from a `<script>` tag using
 > <script src="../../node_modules/htmx.org/dist/htmx.js"></script>
 > ```
 
-Greenwood-generated URLs may instead start with `/~`. These identify an already resolved filesystem location, preserving the specific package installation selected by Greenwood or a plugin. Use `/node_modules/` when authoring a package asset shortcut; Greenwood generates `/~` URLs when it needs to retain a resolved location.
+Use `/node_modules/` to reference a package asset in your code. URLs starting with `/~` point to a specific file that Greenwood or a plugin has already resolved.
 
 ## Import Aliases
 
-For local browser modules, you can declare aliases in your project's _package.json_ **imports** field:
-
-```json
-{
-  "imports": {
-    "#/*": "./src/*"
-  }
-}
-```
-
-```js
-import "#/components/header.js";
-```
-
-> See the [Import Aliases](/docs/introduction/web-standards/#import-aliases) docs for more information.
+You can define [import aliases](/docs/introduction/web-standards/#import-aliases) for local browser modules in the **imports** field of your project's _package.json_.
 
 ## Prerendering
 
