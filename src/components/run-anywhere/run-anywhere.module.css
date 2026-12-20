@@ -97,6 +97,7 @@
   .platformsContainer {
     display: flex;
     flex-wrap: wrap;
+    flex-wrap: balance;
     justify-content: center;
     column-gap: var(--size-fluid-2);
     max-width: 900px;
