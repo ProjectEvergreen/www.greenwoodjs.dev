@@ -43,7 +43,20 @@ For static hosting, configure Deno Deploy to serve the _public/_ build output:
 
 ## Serverless
 
-For SSR pages and API routes, install [our adapter plugin](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-adapter-deno-deploy) and add it to your _greenwood.config.js_:
+For SSR pages and API routes, install [Greenwood's Deno Deploy adapter](https://github.com/ProjectEvergreen/greenwood/tree/master/packages/plugin-adapter-deno-deploy):
+
+<!-- prettier-ignore-start -->
+<app-ctc-block variant="snippet">
+
+  ```shell
+  deno add --dev npm:@greenwood/plugin-adapter-deno-deploy
+  ```
+
+</app-ctc-block>
+
+<!-- prettier-ignore-end -->
+
+Then add the adapter to your _greenwood.config.js_:
 
 <!-- prettier-ignore-start -->
 <app-ctc-block variant="snippet" heading="greenwood.config.js">
