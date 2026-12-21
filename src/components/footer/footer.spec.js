@@ -29,6 +29,13 @@ describe("Components/Footer", () => {
 
       expect(tray.length).to.equal(1);
     });
+
+    it("should have a single Netlify hosting link", () => {
+      const links = footer.querySelectorAll('a[href="https://www.netlify.com/"]');
+
+      expect(links.length).to.equal(1);
+      expect(links[0].textContent).to.equal("This site is powered by Netlify");
+    });
   });
 
   after(() => {
