@@ -18,7 +18,7 @@ describe("Components/Footer", () => {
     });
 
     it("should have the Greenwood logo", () => {
-      const logo = footer.querySelectorAll("div svg");
+      const logo = footer.querySelectorAll("div > svg");
 
       expect(logo.length).equal(1);
       expect(logo[0]).not.equal(undefined);
@@ -28,6 +28,13 @@ describe("Components/Footer", () => {
       const tray = footer.querySelectorAll("app-social-tray");
 
       expect(tray.length).to.equal(1);
+    });
+
+    it("should have a single Netlify hosting link", () => {
+      const links = footer.querySelectorAll('a[href="https://www.netlify.com/"]');
+
+      expect(links.length).to.equal(1);
+      expect(links[0].textContent).to.equal("This site is powered by Netlify");
     });
   });
 

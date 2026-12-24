@@ -11,6 +11,10 @@ export default class Footer extends HTMLElement {
         </div>
 
         <app-social-tray></app-social-tray>
+
+        <div class="${styles.netlifyBanner}">
+          <a href="https://www.netlify.com/">This site is powered by Netlify</a>
+        </div>
       </footer>
     `;
   }
