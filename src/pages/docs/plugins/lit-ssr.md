@@ -66,15 +66,26 @@ You can use your favorite JavaScript package manager to install this plugin.
 
 <!-- prettier-ignore-end -->
 
-For PNPM users, you'll want to add these hoist patterns to your _.npmrc_ file
+If your application imports Lit SSR packages directly, install those packages as dependencies too. For example, API routes that import `render` from `@lit-labs/ssr` and Lit's CSS hook from `@lit-labs/ssr-dom-shim/register-css-hook.js` need both packages.
 
 <!-- prettier-ignore-start -->
 
-<app-ctc-block variant="snippet" heading=".npmrc">
+<app-ctc-block variant="runners">
 
   ```shell
-  public-hoist-pattern[]=@lit-labs/*
-  public-hoist-pattern[]=lit-html
+  npm i @lit-labs/ssr @lit-labs/ssr-dom-shim
+  ```
+
+  ```shell
+  yarn add @lit-labs/ssr @lit-labs/ssr-dom-shim
+  ```
+
+  ```shell
+  pnpm add @lit-labs/ssr @lit-labs/ssr-dom-shim
+  ```
+
+  ```shell
+  deno add npm:@lit-labs/ssr npm:@lit-labs/ssr-dom-shim
   ```
 
 </app-ctc-block>
