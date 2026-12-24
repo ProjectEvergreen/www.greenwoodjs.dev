@@ -141,7 +141,7 @@ Configuration for Greenwood's development server is available using the `devServ
 - **extensions**: Provide an array of extensions to watch for changes and reload the live server with. By default, Greenwood will already watch all "standard" web assets (HTML, CSS, JS, etc) it supports by default, as well as any extensions set by [resource plugins](/docs/reference/plugins-api/#resource) you are using in your _greenwood.config.js_.
 - **hud**: The HUD option ([_head-up display_](https://en.wikipedia.org/wiki/Head-up_display)) is some additional HTML added to your site's page when Greenwood wants to help provide information to you in the browser. For example, if your HTML is detected as malformed, which could break the parser. Set this to `false` if you would like to turn it off.
 - **port**: Set the preferred port when starting the dev server (default: `1984`). If the port is already in use, Greenwood tries the next higher port until an available one is found.
-- **proxy**: A set of paths to match and re-route to other hosts. Highest specificity should go at the end.
+- **proxy**: A set of paths to match and re-route to other hosts. A key matches from the start of the request path, after the [basePath](#base-path) if one is set, and only up to a `/` or the end of the path. So `/api` matches `/api` and `/api/users`, but not `/api-docs/` or `/blog/api/`. A key that ends in `/`, like `/api/`, only matches paths under it. The request path, without the basePath, is appended to the host. When more than one key matches, the last one wins, so highest specificity should go at the end.
 
 Below is an example configuration:
 
