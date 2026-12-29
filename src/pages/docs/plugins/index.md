@@ -8,8 +8,6 @@ tocHeading: 2
   <p>Greenwood provides some first-party plugins allowing you to extend Greenwood through resource transformations, custom renderers, and more.  The full list is below, with some of our featured plugins on the left side-nav.  You can also <a href="/docs/reference/plugins-api/">create your own</a>.</p>
 </app-heading-box>
 
-> When installing plugins with **npm**, make sure to add the `--legacy-peer-deps` flag, or add an _.npmrc_ file in the root of your project with `legacy-peer-deps=true` set.
-
 ## Featured
 
 - [Markdown](/docs/plugins/markdown/) - Author your pages in markdown
