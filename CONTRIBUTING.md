@@ -292,7 +292,7 @@ For links to `/discord/`, a redirect is configured in _netlify.toml_ to redirect
 
 To best help facilitate contributions to the project, we have Conventional Commits configured for the project to walk you through preparing commits in the format of `<type>: #<issue> <summary-of-change>`, e.g. _bug: #123 fixed bug with the thing_.
 
-Make sure you have run `npm run lint`, `npm run format` and `npm run test` to prepare your commit. Then, after staging your files with `git add`, you can initiate the commit "wizard" by running:
+Make sure you have run `npm run lint`, `npm run format`, `npm run check` and `npm run test` to prepare your commit. Then, after staging your files with `git add`, you can initiate the commit "wizard" by running:
 
 ```sh
 $ npm run commit
