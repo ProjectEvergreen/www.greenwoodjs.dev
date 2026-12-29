@@ -134,57 +134,72 @@ You'll want to create a CommonJS version with the following name, depending on w
 
 ## Content as Data
 
-If you are using any of Greenwood's Content as Data [Client APIs](/docs/content-as-data/data-client/), you'll want to configure Storybook to mock the HTTP calls Greenwood's data client makes, and provide the desired response needed based on the API being called.
+Greenwood's [Content as Data client](/docs/content-as-data/data-client/) requests page data from the Greenwood development server. You can use [Mock Service Worker (MSW)](https://mswjs.io/) and its [Storybook addon](https://github.com/mswjs/msw-storybook-addon) to return fixture data without running that server.
 
-This can be accomplished with the [**storybook-addon-fetch-mock**](https://storybook.js.org/addons/storybook-addon-fetch-mock) addon and configuring it with the right `matcher.url` and `matcher.response`.
-
-> Be aware of this [open issue](https://github.com/JohnAlbin/storybook-addon-fetch-mock/issues/32) with **storybook-addon-fetch-mock**.
-
-1. First, install the **storybook-addon-fetch-mock** addon
+1. Install MSW 2 and the Storybook addon
 
    <!-- prettier-ignore-start -->
 
    <app-ctc-block variant="runners">
 
    ```shell
-   npm i -D storybook-addon-fetch-mock
+   npm i -D msw@2 msw-storybook-addon@3
    ```
 
    ```shell
-   yarn add storybook-addon-fetch-mock --save-dev
+   yarn add msw@2 msw-storybook-addon@3 --save-dev
    ```
 
    ```shell
-   pnpm add -D storybook-addon-fetch-mock
+   pnpm add -D msw@2 msw-storybook-addon@3
    ```
 
    ```shell
-   deno add --dev npm:storybook-addon-fetch-mock
+   deno add --dev npm:msw@2 npm:msw-storybook-addon@3
    ```
 
    </app-ctc-block>
 
    <!-- prettier-ignore-end -->
 
-1. Then add it to your _.storybook/main.js_ configuration file as an **addon**
+1. Add the addon to your existing Storybook configuration and serve MSW's worker script at the root of Storybook. Keep any existing entries in `addons` and `staticDirs`.
 
    <!-- prettier-ignore-start -->
 
    <app-ctc-block variant="snippet" heading=".storybook/main.js">
 
    ```js
-   const config = {
-     addons: ["storybook-addon-fetch-mock"],
-   };
+   import { fileURLToPath } from "node:url";
 
-   export default config;
+   export default {
+     addons: ["msw-storybook-addon"],
+     staticDirs: [fileURLToPath(import.meta.resolve("msw/mockServiceWorker.js"))],
+   };
    ```
 
    </app-ctc-block>
 
    <!-- prettier-ignore-end -->
 
-1. Then in your story files, configure your Story to return mock data
+1. For stories written in Component Story Format 3 (CSF 3), add the loader to start the worker before each story renders.
+
+   <!-- prettier-ignore-start -->
+
+   <app-ctc-block variant="snippet" heading=".storybook/preview.js">
+
+   ```js
+   import { mswLoader } from "msw-storybook-addon/csf3";
+
+   export default {
+     loaders: [mswLoader()],
+   };
+   ```
+
+   </app-ctc-block>
+
+   <!-- prettier-ignore-end -->
+
+1. Define a request handler for your story. This example returns the pages that `getContentByRoute("/blog/")` would request using Greenwood's default development port.
 
    <!-- prettier-ignore-start -->
 
@@ -192,33 +207,24 @@ This can be accomplished with the [**storybook-addon-fetch-mock**](https://story
 
    ```js
    import "./blog-posts-list.js";
-   import pages from "../../stories/mocks/graph.json";
+   import { http, HttpResponse } from "msw";
+   import pages from "../../stories/mocks/graph.json" with { type: "json" };
 
    export default {
      parameters: {
-       fetchMock: {
-         mocks: [
-           {
-             matcher: {
-               url: "http://localhost:1984/___graph.json",
-               response: {
-                 // this is an example of mocking out getContentByRoute
-                 body: pages.filter((page) => page.route.startsWith("/blog/")),
-               },
-             },
-           },
-         ],
-       },
+       msw: [
+         http.get("http://localhost:1984/___graph.json", () =>
+           HttpResponse.json(pages.filter((page) => page.route.startsWith("/blog/"))),
+         ),
+       ],
      },
    };
 
-   const Template = () => "<app-blog-posts-list></app-blog-posts-list>";
-
-   export const Primary = Template.bind({});
+   export const Primary = () => "<app-blog-posts-list></app-blog-posts-list>";
    ```
 
    </app-ctc-block>
 
    <!-- prettier-ignore-end -->
 
-> To quickly get a "mock" graph to use in your stories, you can run `greenwood build` and copy the _graph.json_ file from the build output directory.
+> To create the fixture for this example, run `greenwood build` and copy _graph.json_ from the build output directory to _src/stories/mocks/graph.json_.

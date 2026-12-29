@@ -69,6 +69,8 @@
     "husky": "^9.0.11",
     "lint-staged": "^15.2.2",
     "lit": "^3.3.2",
+    "msw": "^2.15.0",
+    "msw-storybook-addon": "^3.0.4",
     "node-html-parser": "^6.1.13",
     "prettier": "^3.2.5",
     "rehype-autolink-headings": "^4.0.0",
@@ -78,7 +80,6 @@
     "remark-github": "^10.0.1",
     "rimraf": "^6.0.1",
     "storybook": "^10.2.17",
-    "storybook-addon-fetch-mock": "^2.0.1",
     "stylelint": "^16.10.0",
     "stylelint-config-recommended": "^14.0.1",
     "vite": "^7.3.1"
