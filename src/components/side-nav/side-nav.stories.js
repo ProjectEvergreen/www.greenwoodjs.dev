@@ -1,23 +1,12 @@
 import "./side-nav.js";
-import pages from "../../stories/mocks/graph.json" with { type: "json" };
+import { mockGraph } from "../../stories/mocks/graph.js";
 
 const ROUTE = "/guides/";
 
 const meta = {
   title: "Components/Side Nav",
   parameters: {
-    fetchMock: {
-      mocks: [
-        {
-          matcher: {
-            url: "http://localhost:1984/___graph.json",
-            response: {
-              body: pages.filter((page) => page.route.startsWith(ROUTE)),
-            },
-          },
-        },
-      ],
-    },
+    msw: [mockGraph((page) => page.route.startsWith(ROUTE))],
   },
 };
 

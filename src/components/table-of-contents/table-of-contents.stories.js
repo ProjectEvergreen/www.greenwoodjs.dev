@@ -1,21 +1,10 @@
 import "./table-of-contents.js";
-import pages from "../../stories/mocks/graph.json" with { type: "json" };
+import { mockGraph } from "../../stories/mocks/graph.js";
 
 const meta = {
   title: "Components/Table of Contents",
   parameters: {
-    fetchMock: {
-      mocks: [
-        {
-          matcher: {
-            url: "http://localhost:1984/___graph.json",
-            response: {
-              body: pages,
-            },
-          },
-        },
-      ],
-    },
+    msw: [mockGraph()],
   },
 };
 
