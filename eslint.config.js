@@ -1,6 +1,6 @@
 import eslintConfigPrettier from "eslint-config-prettier";
-import markdown from "@eslint/markdown"; // eslint-disable-line
-import json from "@eslint/json"; // eslint-disable-line
+import markdown from "@eslint/markdown";
+import json from "@eslint/json";
 import js from "@eslint/js";
 import globals from "globals";
 import noOnlyTests from "eslint-plugin-no-only-tests";
@@ -21,9 +21,7 @@ export default [
   },
   {
     languageOptions: {
-      parserOptions: {
-        ecmaVersion: "latest",
-      },
+      ecmaVersion: "latest",
       globals: {
         ...globals.browser,
         ...globals.mocha,

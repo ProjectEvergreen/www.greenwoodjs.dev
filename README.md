@@ -44,6 +44,14 @@ To build storybook for local development, you can run:
 $ npm run story:dev
 ```
 
+### Type checking
+
+To run TypeScript type-checking on the project:
+
+```sh
+$ npm run check
+```
+
 ### Testing
 
 To run tests in watch mode, you can run:
