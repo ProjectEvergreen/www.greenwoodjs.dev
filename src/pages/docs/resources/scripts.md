@@ -37,6 +37,8 @@ Script tags can be done in any standards compliant way that will work in a brows
 
 <!-- prettier-ignore-end -->
 
+> Inline `<script>` tags only support standard JavaScript. For TypeScript or JSX, use an external file with the `src` attribute.
+
 ## Modules (ESM)
 
 Greenwood is ECMAScript Modules (ESM) first, as shown with the usage of the `type="module"` attribute in the example below:
